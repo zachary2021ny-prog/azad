@@ -1,4 +1,4 @@
-name: Build Chrome Extension
+name: Build Purchase Ledger
 
 on:
   workflow_dispatch:
@@ -15,6 +15,11 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v7
 
+      - name: Apply Purchase Ledger update
+        run: |
+          git apply --check Purchase-Ledger-v0.2.0.patch
+          git apply Purchase-Ledger-v0.2.0.patch
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -29,6 +34,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Run Purchase Ledger tests
+        run: node --experimental-strip-types --test tests/purchase-ledger/*.test.mjs
+
       - name: Build extension
         env:
           NODE_ENV: production
@@ -40,13 +48,18 @@ jobs:
           test -s build/background.bundle.js
           test -s build/inject.bundle.js
           test -s build/control.bundle.js
-          rm -f build/alltests.bundle.js
+          test -s build/ledger/index.html
+          test -s build/ledger/app.mjs
+          if grep -qE 'extensionpay\.com|azad-extension\.co\.uk' build/*.bundle.js; then
+            echo "Unexpected third-party service found"
+            exit 1
+          fi
           cp LICENSE build/LICENSE
 
       - name: Upload compiled extension
         uses: actions/upload-artifact@v7
         with:
-          name: azad-chrome-extension
+          name: purchase-ledger-v0.2.0
           path: build/
           if-no-files-found: error
           retention-days: 7
