@@ -1,0 +1,3279 @@
+diff --git a/src/html/popup.html b/src/html/popup.html
+index 114d9596a6bd59cb2c17e333e7a9973dcf288114..373f016bd9a79e36fc160bc2b6c41b32a2ab8e85 100644
+--- a/src/html/popup.html
++++ b/src/html/popup.html
+@@ -1,289 +1,23 @@
+-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" >
+-  <head>
+-    <title>Amazon Order History Reporter: Control Panel</title>
+-    <link rel="stylesheet" type="text/css" href="./popup.css" />
+-    <script src="control.bundle.js"></script>
+-  </head>
+-  <body>
+-    <div id="azad_page_actions" class="azad_control_page">
+-      <div id="azad_actions">
+-        <table width="100%">
+-          <tr>
+-            <td>
+-              <input type="button" class="azad_action" id="azad_clear_cache"
+-                     value="clear cache" title="empty the query cache"/>
+-              <input type="button" class="azad_action" id="azad_force_logout"
+-                     value="force logout" title="force Amazon logout"/>
+-              <input type="button" class="azad_action" id="azad_stop"
+-                     value="stop" title="stop scraping"/>
+-            </td>
+-            <td align="right">
+-              <input type="button" class="azad_action" id="azad_hide_controls"
+-                     value="&#x2716" title="hide this popup"/>
+-            </td>
+-          <tr>
+-        </table>
+-      </div>
+-    </div>
+-    <div class="azad_separator"></div>
+-    <div id="azad_page_default" class="azad_control_page">
+-      <div id="azad_year_missing_message"></div>
+-      <div id="azad_year_list"></div>
+-      <div class="azad_separator"></div>
+-      <div id="azad_info">
+-        <table>
+-          <tr>
+-            <td>
+-              <div id="azad_state">idle</div>
+-            </td>
+-            <td>
+-              <div id="azad_statistics"></div>
+-            </td>
+-          </tr>
+-        </table>
+-      </div>
+-      <div class="azad_separator"></div>
+-      <div id="azad_help">
+-        <a href="https://github.com/philipmulcahy/azad/blob/master/README.md"
+-           target="_blank" class="azad_help" id="azad_help">
+-            Click HERE if you get incorrect results
+-        </a>
+-      </div>
+-      <div class="azad_separator"></div>
+-      <table id="azad_table_type_setting">
+-        <tr>
+-          <td colspan="3">
+-            What do you want to see?
+-          </td>
+-        </tr>
+-        <tr>
+-          <td>Orders</td>
+-          <td>Items</td>
+-          <td>Shipments</td>
+-          <td>Transactions</td>
+-        </tr>
+-        <tr>
+-          <td>
+-            <input type="radio" class="azad_table_type"
+-                   id="azad_show_orders" name="table_type"/>
+-          </td>
+-          <td>
+-            <input type="radio" class="azad_table_type"
+-                   id="azad_show_items" name="table_type"/>
+-          </td>
+-          <td class="azad_disabled">
+-            <input type="radio" class="azad_table_type azad_disabled"
+-                   id="azad_show_shipments" name="table_type"/>
+-          </td>
+-          <td class="azad_disabled">
+-            <input type="radio" class="azad_table_type azad_disabled"
+-                   id="azad_show_transactions" name="table_type"
+-                   title="Amazon does not seem to keep much transaction history: don't expect it to go back as far as your order history does." />
+-          </td>
+-        </tr>
+-      </table>
+-      <table id="azad_settings">
+-        <tr>
+-          <td>
+-          <input type="checkbox" id="show_totals_in_csv">
+-          <label for="show_totals_in_csv">Show totals in csv downloads</label>
+-          </td>
+-        </tr>
+-        <tr>
+-          <td>
+-            <input type="checkbox"
+-                   id="show_invoice_links"
+-                   title="This feature can be quite unreliable because Amazon puts the links in inconsistent places in their order pages, and quite often even if they're present, they are broken."/>
+-            <label for="show_invoice_links">Show invoice links</label>
+-          </td>
+-        </tr>
+-        <tr>
+-          <td>
+-            <input type="checkbox"
+-                   id="show_category_in_items_view"
+-                   title="selecting this will slow scraping down"/>
+-            <label for="show_category_in_items_view">
+-              Show category in item table
+-            </label>
+-          </td>
+-        </tr>
+-        <tr>
+-          <td class="azad_disabled">
+-            <input type="checkbox"
+-                   id="show_shipment_info"
+-                   title="While this feature is behind the paywall you should reload your amazon pages after you log into the extensionpay dialog: if the text for this checkbox is still faded then it is not settable.">
+-            <label for="show_shipment_info">Show shipment/tracking columns</label>
+-          </td>
+-        </tr>
+-      </table>
+-      <div class="azad_separator"></div>
+-      <div>
+-        <table width="100%">
+-          <tr>
+-            <td>
+-              <input type="button"
+-                     class="azad_always_button"
+-                     id="azad_switch_extensionpay"
+-                     value="preview/premium features"
+-                     title="explore paid preview/premium features"/>
+-            </td>
+-          <tr>
+-        </table>
+-      </div>
+-      <div class="azad_separator"></div>
+-      <div id="footer">
+-        <div class="azad_footer_link">
+-          <a href="https://www.justgiving.com/azad-pah"
+-             title="JustGiving - Sponsor me now!"
+-             target="_blank"
+-             class="azad_thanks">
+-            Thank you! Donate via JustGiving
+-          </a>
+-        </div>
+-        <div class="azad_footer_link">
+-          <a href="https://chromewebstore.google.com/detail/de-lemonator/cbmenpbppcdaehnghjknnggpgfabijdd?utm_source=azad&amp;utm_medium=popup&amp;utm_campaign=cross_promo"
+-             title="See third-party Amazon seller ratings right on product pages"
+-             target="_blank">
+-            Try: De-lemonator (Avoid Bad Amazon Sellers)
+-          </a>
+-        </div>
+-      </div>
+-    </div>
+-    <div class="azad_separator"></div>
+-    <div id="azad_page_extensionpay" class="azad_control_page">
+-      <div id="azad_extensionpay_status">
+-        Authorisation status goes here.
+-      </div>
+-      <div class="azad_separator"></div>
+-      <table width="100%">
+-        <tr>
+-          <td>
+-            <input type="button" class="azad_always_button"
+-                   id="azad_payment_ui_button"
+-                   value="donate for preview/premium features"
+-                   title="donate for preview/premium features"/>
+-          </td>
+-        </tr>
+-        <tr>
+-          <td>
+-            <input type="button" class="azad_always_button"
+-                   id="azad_extpay_login_button"
+-                   value="renew log-in if you've paid"
+-                   title="renew log-in if you've paid"/>
+-          </td>
+-        </tr>
+-        <tr>
+-          <td>
+-            <input type="button" class="azad_always_button"
+-                   id="azad_extpay_console_button"
+-                   value="manage your ExtPay account"
+-                   title="manage your ExtPay account"/>
+-          </td>
+-        </tr>
+-        <tr>
+-          <td>
+-            <input type="button" class="azad_always_button"
+-                   id="azad_switch_default"
+-                   value="back to default page"
+-                   title="back to default page"/>
+-          </td>
+-        </tr>
+-      </table>
+-      <div class="azad_separator"></div>
+-      <div id="azad_extensionpay_buy">
+-        <h3>
+-          The offer...
+-        </h3>
+-        (Scroll down for more.)
+-        <p>
+-          This extension is developed and maintained by volunteers, who
+-          give their time and expertise for free. In exchange, we ask for
+-          charitable donations to Princess Alice Hospice, a UK facility for end
+-          of life palliative care. In recent months, there has been significant
+-          demand for "commercial" type features, that are of particular
+-          relevance to users who have very large order histories, typically
+-          those who are using this extension to assist their business
+-          activities. Philip set out a charitable donation total target before
+-          he would release some new "commercial" features. The total has
+-          <a href="https://www.justgiving.com/fundraising/azad-pah">
+-            increased</a>, but not as fast as expected. This page offers you a
+-          short cut to those features (and future capabilities that are
+-          similarly held back).
+-        </p>
+-        <p>
+-          Before handing over your money you should verify that the free
+-          features work for you. If they don't work, paying is not going to
+-          make things better, and it is definitively not the way to coerce me
+-          to fix whatever it is that's broken. The way to get bugs fixed is to
+-          provide me with high quality bug reports and engage in testing
+-          experimental fixes - it takes longer than simply wielding a payment
+-          card, but works much better.
+-        </p>
+-        <p>
+-          If you subscribe, you are making a charitable donation and as a
+-          side-benefit you will get access to all the preview features as-is,
+-          for the subscription period. You are not buying entitlement to
+-          creation of new features, bug fixes, other code changes, consulting,
+-          design work, or refunds.
+-        </p>
+-        <h2>Cancellation and refunds</h2>
+-        </p>
+-          The subscription may autorenew unless you cancel before the renewal
+-          date by <a
+-            href="https://github.com/philipmulcahy/azad?tab=readme-ov-file#i-subscribed-but-i-dont-want-it-to-renew"
+-          >unsubscribing</a>.
+-          If you don't like what you get, then you should not renew (e.g. <a
+-            href="https://github.com/philipmulcahy/azad?tab=readme-ov-file#i-subscribed-but-i-dont-want-it-to-renew"
+-          >unsubscribe</a>).
+-          Failure to cancel by the renewal date shall not be grounds for
+-          refund.
+-          <h3>Chargeback</h3>
+-          Chargeback attempts (whether successful or not) expose me, and thus
+-          the charity to significant costs in time and money. As explained in
+-          the cancellation section above by subscribing, you are making a
+-          non-refundable donation, but yet a small proportion of users don't
+-          seem to understand this, or don't care. Chargeback attempts may be
+-          met by:
+-          1) the public sharing of your identity so as to prevent future fraud,
+-          and
+-          2) permanent disablement of the free features in the extension for
+-          your user account.
+-        </p>
+-        <h2>Fees</h2>
+-        <p>
+-          Small fees may charged by up to three intermediaries meaning that
+-          the Princess Alice Hospice will receive slightly less than your
+-          payment:
+-          <ul>
+-            <li>ExtPay (how this extension connects you to Stripe)</li>
+-            <li>Stripe (credit card and Foreign Exchange)</li>
+-            <li>JustGiving (because I will transfer takings to the hospice via them)</li>
+-          </ul>
+-          I (Philip) do not benefit from any of these charges.
+-        </p>
+-        <h2>Feedback</h2>
+-        <p>
+-          Please consider that I am a single, part-time volunteer when
+-          contacting me about problems. While Stripe has my contact details,
+-          if over-entitled users behave as if I work for them, attempt to call
+-          me, or ask for refunds, I might be forced to shut down the project
+-          and sell it to a commercial concern, who will likely monetize the
+-          extension more aggressively than I am minded to. The right way to
+-          seek help is to participate in discussions on the Github project or
+-          the Chrome extension's support page.
+-        </p>
+-        <p>
+-          Check out
+-          <a class="azad_link"
+-             href='https://github.com/philipmulcahy/azad/blob/master/doc/commercial_features.md'>
+-            this page
+-          </a> for some back story.
+-        </p>
+-      </div>
+-    </div>
+-    <div id="azad_version">
+-      version id: unknown
+-    </div>
+-  </body>
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width,initial-scale=1">
++  <title>Purchase Ledger</title>
++  <link rel="stylesheet" href="popup.css">
++  <script defer src="control.bundle.js"></script>
++</head>
++<body>
++  <header><img src="ledger/icons/48.png" alt=""><div><h1>Purchase Ledger</h1><p>US Tax Guide · v0.2.5 test build</p></div></header>
++  <main>
++    <p>Sign in to Amazon.com in your browser. Open your order history, then collect only the period you need.</p>
++    <button id="amazon" class="secondary">Open Amazon order history</button>
++    <label for="period">Period</label>
++    <select id="period"><option value="recent">Last 30 calendar days (includes today)</option></select>
++    <div class="actions"><button id="start">Collect Amazon orders</button><button id="stop" class="secondary" disabled>Stop</button></div>
++    <div id="status" role="status">Ready. Keep the Amazon tab open while collecting.</div>
++    <div class="review"><p id="collected">Checking local collection…</p><button id="ledger" class="secondary">Open Purchase Ledger</button></div>
++  </main>
++  <footer>Local order review · USD only · Independent of Amazon</footer>
++</body>
+ </html>
+diff --git a/src/js/background.ts b/src/js/background.ts
+index 380c85f388df1298871c4f67ae924a114076e3ae..9dcbc5866603abee5f9884f0fa998b291c150d8a 100644
+--- a/src/js/background.ts
++++ b/src/js/background.ts
+@@ -3,12 +3,8 @@
+ 'use strict';
+ 
+ import * as cachestuff from './cachestuff';
+-import * as crypto from './crypto';
+-import * as extpay from './extpay_client';
+ import * as msg from './message_types';
+-import * as remoteLog from './remote_log';
+ import { ClearedScrapeResult, ScrapeManager, ScrapeSnapshot } from './scrape';
+-import * as settings from './settings';
+ import * as tabPorts from './tab_ports';
+ import { v4 as uuidv4 } from 'uuid';
+ 
+@@ -24,24 +20,15 @@ export interface GetIframeTaskInstructionsMessage {
+   guid: string;
+ }
+ 
+-export interface RemoteLogMessage {
+-  action: 'remote_log_with_user_id';
+-  log_msg: Record<string, string>;
+-}
+-
+ export interface RelayToParentMessage {
+   action: 'relay_to_parent';
+   msg: BackgroundMessage;
+ }
+ 
+-export interface CheckFeatureAuthorizedMessage {
+-  action: 'check_feature_authorized';
+-  feature_id: string;
+-}
+-
+ export interface ScrapeMessage {
+   action: 'scrape_years' | 'scrape_range' | 'scrape_transactions';
+   table_type?: string;
++  tab_id?: number;
+   client?: string;
+   guid?: string;
+   url?: string;
+@@ -55,6 +42,7 @@ export interface ScrapeMessage {
+ export interface ScrapeCompleteMessage {
+   action: 'scrape_complete';
+   scrape_id?: string;
++  error?: string;
+ }
+ 
+ export interface StatisticsUpdateMessage {
+@@ -69,11 +57,7 @@ export interface FallbackPayloadMessage {
+     | 'remove_iframe_worker'
+     | 'keepalive'
+     | 'transactions'
+-    | 'show_payment_ui'
+-    | 'show_extpay_login_ui'
+-    | 'show_extpay_console'
+     | 'clear_cache'
+-    | 'force_logout'
+     | 'abort'
+     | 'dump_order_detail';
+   [key: string]: unknown;
+@@ -82,9 +66,7 @@ export interface FallbackPayloadMessage {
+ export type BackgroundMessage =
+   | FetchUrlMessage
+   | GetIframeTaskInstructionsMessage
+-  | RemoteLogMessage
+   | RelayToParentMessage
+-  | CheckFeatureAuthorizedMessage
+   | ScrapeMessage
+   | ScrapeCompleteMessage
+   | StatisticsUpdateMessage
+@@ -202,7 +184,7 @@ function describeScrape(scrapeMsg: ScrapeMessage): string {
+   return scrapeMsg.table_type ?? 'scrape';
+ }
+ 
+-async function getBestContentPortWithKey(): Promise<{
++async function getBestContentPortWithKey(requestedTabId?: number): Promise<{
+   key: string;
+   port: chrome.runtime.Port;
+ } | null> {
+@@ -210,7 +192,7 @@ async function getBestContentPortWithKey(): Promise<{
+     active: true, lastFocusedWindow: true
+   });
+ 
+-  const activePort = tabPorts.rootPortsInTab(content_ports, activeTab?.id)[0];
++  const activePort = tabPorts.rootPortsInTab(content_ports, requestedTabId ?? activeTab?.id)[0];
+   if (activePort) {
+     return {
+       key: tabPorts.getContentPortKey(activePort),
+@@ -218,6 +200,8 @@ async function getBestContentPortWithKey(): Promise<{
+     };
+   }
+ 
++  if (requestedTabId !== undefined) return null;
++
+   const fallbackKey = Object.keys(content_ports)
+     .filter(k => k.startsWith('azad_inject:'))
+     .sort()
+@@ -363,9 +347,9 @@ function handleScrapeComplete(msg: ScrapeCompleteMessage): void {
+   }
+ 
+   const ownerPortKey = scrapes.getActive(msg.scrape_id)?.portKey() ?? null;
+-  const completed = scrapes.complete(msg.scrape_id);
++  const completed = msg.error ? scrapes.fail(msg.scrape_id, msg.error) : scrapes.complete(msg.scrape_id);
+   console.log(
+-    `scrape_complete for ${msg.scrape_id}: ${completed ? 'COMPLETED' : 'ignored (not active)'}`
++    `scrape_complete for ${msg.scrape_id}: ${completed ? completed.state : 'ignored (not active)'}`
+   );
+   if (completed) {
+     stopScrapeWatchdog();
+@@ -399,16 +383,6 @@ function handleTransactions(
+   }
+ }
+ 
+-async function handleRemoteLog(msg: RemoteLogMessage): Promise<void> {
+-  if (!(await extpay.check_authorised())) {
+-    return;
+-  }
+-  const userId = await extpay.getLoginId();
+-  const logMsg = msg.log_msg;
+-  logMsg.userid = crypto.encrypt(userId);
+-  await remoteLog.log(logMsg);
+-}
+-
+ function handleMessageFromContentScript(
+   msg: BackgroundMessage,
+   port: chrome.runtime.Port,
+@@ -452,9 +426,6 @@ function handleMessageFromContentScript(
+           relayToParentOfIframe(port.sender, msg);
+         }
+         break;
+-      case 'remote_log_with_user_id':
+-        void handleRemoteLog(msg);
+-        break;
+       default:
+         console.debug('unknown action: ' + (msg as BackgroundMessage).action);
+         break;
+@@ -466,6 +437,7 @@ function handleMessageFromContentScript(
+ }
+ 
+ async function handleStartScrape(msg: ScrapeMessage): Promise<void> {
++  if (msg.client !== 'Purchase Ledger' || typeof msg.tab_id !== 'number') return;
+   const table_type = msg.table_type || 'orders';
+   const isTransactions = table_type == 'transactions';
+   const guid = isTransactions ? uuidv4() : undefined;
+@@ -498,7 +470,7 @@ async function handleStartScrape(msg: ScrapeMessage): Promise<void> {
+   ensureScrapeWatchdog();
+   publishScrapeState(scrape.snapshot());
+ 
+-  const target = await getBestContentPortWithKey();
++  const target = await getBestContentPortWithKey(msg.tab_id);
+   if (!target) {
+     console.warn(
+       `AZAD_DIAGNOSTICS: no appropriate content page port found for scrape ${scrapeId}; failing scrape`
+@@ -581,28 +553,10 @@ async function handleMessageFromControl(msg: BackgroundMessage) {
+       case 'scrape_range':
+         await handleStartScrape(msg);
+         break;
+-      case 'check_feature_authorized':
+-        handleAuthorisationRequest(msg, control_port);
+-        break;
+-      case 'show_payment_ui':
+-        console.log('got show_payment_ui request');
+-        extpay.display_payment_ui();
+-        break;
+-      case 'show_extpay_login_ui':
+-        console.log('got show_extpay_login_ui request');
+-        extpay.display_login_page();
+-        break;
+-      case 'show_extpay_console':
+-        console.log('got show_extpay_console request');
+-        extpay.display_console();
+-        break;
+       case 'clear_cache':
+         await cachestuff.clearAllCachesInBackground();
+         broadcastToRootContentPages(msg);
+         break;
+-      case 'force_logout':
+-        broadcastToRootContentPages(msg);
+-        break;
+       case 'abort':
+         handleAbortScrape(msg);
+         break;
+@@ -687,68 +641,20 @@ function registerConnectionListener() {
+   });
+ }
+ 
+-function registerRightClickActions() {
+-  try {
+-    chrome.contextMenus.create({
+-      id: 'save_order_debug_info',
+-      title: 'save order debug info',
+-      contexts: ['link'],
+-    });
+-  } catch (ex) {
+-    // Catch but otherwise do nothing other than log, because if the menu item
+-    // has already been registered, we still want the rest of this function
+-    // to run.
+-    console.log(ex);
+-  }
+-
+-  chrome.contextMenus.onClicked.addListener((info, tab) => {
+-    console.log('context menu item: ' + info.menuItemId + ' clicked;');
+-
+-    if (info.menuItemId == 'save_order_debug_info') {
+-      for (const paramName of ['orderID', 'search']) {
+-        const regex = new RegExp(`^.*${paramName}=([0-9A-Z-]*)(?:&.*)?$`);
+-        const match = info?.linkUrl?.match(regex);
+-
+-        if (match) {
+-          const order_id = match[1];
+-
+-          console.log(`requesting dump_order_detail for  ${order_id}`);
+-
+-          sendToContentPageInTab(tab?.id, {
+-            action: 'dump_order_detail',
+-            order_id: order_id,
+-          });
+-
+-          return;
+-        }
+-      }
+-
+-      console.warn(
+-        `failed to find an order id in ${info?.linkUrl}, ` +
+-        'so cannot dump order detail');
+-    }
+-  });
+-}
+-
+ function registerMessageListener() {
+-  chrome.runtime.onMessage.addListener((request, sender) => {
++  chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+     console.log(
+       sender.tab
+         ? 'from a content script:' + sender.tab.url
+         : 'from the extension'
+     );
+     switch (request.action) {
+-      case 'remove_cookie':
+-        chrome.cookies.remove(
+-          {
+-            url: request.cookie_url,
+-            name: request.cookie_name,
+-          },
+-          () => console.log(
+-            'removed cookie ' + request.cookie_url + ' ' + request.cookie_name
+-          )
+-        );
+-        break;
++      case 'purchase_ledger_open':
++        chrome.tabs.create({url: chrome.runtime.getURL('ledger/index.html')}, () => {
++          const ok = !chrome.runtime.lastError;
++          sendResponse({ok});
++        });
++        return true;
+       case 'open_tab':
+         console.log('opening: ' + request.url);
+         chrome.tabs.create({ url: request.url });
+@@ -756,35 +662,10 @@ function registerMessageListener() {
+       default:
+         console.debug('ignoring action: ' + request.action);
+     }
++    return false;
+   });
+ }
+ 
+-async function handleAuthorisationRequest(
+-  msg: CheckFeatureAuthorizedMessage,
+-  control_port: msg.ControlPort | null
+-): Promise<void> {
+-  const ext_pay_authorised = await extpay.check_authorised();
+-
+-  const authorised = msg.feature_id == 'premium_preview' ?
+-    ext_pay_authorised :
+-    false;
+-
+-  settings.storeBoolean('preview_features_enabled', authorised);
+-
+-  try {
+-    control_port?.postMessage({
+-      action: 'authorisation_status',
+-      authorisation_status: authorised,
+-    });
+-  } catch(ex) {
+-    const e = ex!.toString();
+-
+-    if (!(e as string).includes('disconnected')) {
+-      throw ex;
+-    }
+-  }
+-}
+-
+ function registerVersionUpdateListener() {
+   chrome.runtime.onInstalled.addListener((details) => {
+     console.log(
+@@ -800,5 +681,4 @@ function registerVersionUpdateListener() {
+ cachestuff.registerCacheListenerInBackgroundPage();
+ registerVersionUpdateListener();
+ registerConnectionListener();
+-registerRightClickActions();
+ registerMessageListener();
+diff --git a/src/js/banner.ts b/src/js/banner.ts
+index d6623559e5a1cd509364931ff10ff5ff31779edb..987e4c04aafea4aa971ba1fbe35a8c012fbf6e31 100644
+--- a/src/js/banner.ts
++++ b/src/js/banner.ts
+@@ -8,66 +8,27 @@ export function addBanner(statusText?: string): void {
+   a.setAttribute('class', 'azad_banner');
+   a.setAttribute('title', 'show that we are doing stuff');
+   a.innerHTML = `
+-<h2>Scraping Amazon order history</h2>
++<h2 class="pl-banner-title">Purchase Ledger — collecting Amazon orders</h2>
+ <div class="azad_banner_status"></div>
+-<table>
+-  <tr>
+-    <td>
+-      Your results table should appear on this tab, and this message should
+-      disappear when all the scraped data has been filled in.
+-      <br/>
+-      Until then, you can follow progress by...
+-      <ul>
+-        <li>observing the orange and blue progress_bar bar above.</li>
+-        <li>
+-          opening the control popup and looking at the task state counts.
+-          The counts are shown on the right hand side of the pane, next to the
+-          orange status box.
+-        </li>
+-    </td>
+-    <td>
+-      <div class="azad_ad_container">
+-        Your message could go here
+-        in exchange for a suitable contribution to
+-        <a href="https://www.justgiving.com/azad-pah">
+-          Princess Alice Hospice
+-        </a>.
+-        <br/?
+-        Contact azad_extension@gmail.com if you're interested.
+-        <h4>Some initial small print</h4>
+-        <ol class="azad_small_print">
+-          <li>html only: no scripts, and I'm not at all sure about images.
+-            Why?
+-            <ul>
+-              <li>
+-                We don't want to risk a script breaking out and taking control
+-                of users' accounts.
+-              </li>
+-              <li> We don't want to annoy users. </li>
+-            </ul>
+-          </li>
+-          <li>
+-            I (Philip) get to decide what "suitable" means, both in terms of
+-            price, duration and content.
+-            <br/>
+-            I am not going to publish an exhaustive list of unacceptable
+-            content subjects and types,
+-            <br/>
+-            I reserve the right to reject proposals for any reason, and will
+-            not explain or debate rejections.
+-            <br/>
+-            If you think this might be a good venue to conduct your culture war
+-            , you are mistaken.
+-            <br/>
+-            This extension currently exists to support a charity that should
+-            offend no-one.
+-        </ol>
+-      </div>
+-    </td>
+-  </tr>
+-</table>
++<p class="pl-banner-instruction">Keep this tab open. When collection finishes, you can review your collected orders or return to Amazon.</p>
++<div class="pl-banner-actions" hidden>
++  <button type="button" class="pl-banner-review">Open Purchase Ledger</button>
++  <button type="button" class="pl-banner-return">Return to Amazon orders</button>
++</div>
+   `;
+ 
++  a.querySelector('.pl-banner-return')?.addEventListener('click', () => {
++    // Reload the replaced Amazon document in the SAME tab, preserving order-history filters.
++    returnToAmazonOrders(window.location);
++  });
++  a.querySelector('.pl-banner-review')?.addEventListener('click', () => {
++    chrome.runtime.sendMessage({action: 'purchase_ledger_open'}, response => {
++      if (chrome.runtime.lastError || !response?.ok) {
++        updateBannerStatus('Could not open the ledger. Use the toolbar to open Purchase Ledger.');
++      }
++    });
++  });
++
+   parent.insertBefore(
+     a,
+     parent.firstChild
+@@ -96,3 +57,25 @@ export function removeBanner(): void {
+       elem.parentNode!.removeChild(elem);
+   }
+ }
++
++
++export function setBannerState(state: 'complete' | 'cancelled' | 'failed'): void {
++  const title = document.querySelector('.pl-banner-title');
++  const instruction = document.querySelector('.pl-banner-instruction');
++  if (title) title.textContent = state === 'complete' ? 'Purchase Ledger — collection complete' :
++    state === 'cancelled' ? 'Purchase Ledger — collection cancelled' : 'Purchase Ledger — collection did not finish';
++  if (instruction) instruction.textContent = state === 'complete'
++    ? 'Review your collected orders or return to Amazon. Your collection stays on this device.'
++    : 'Return to Amazon or use the toolbar popup to retry. Your existing ledger is unchanged.';
++  const actions = document.querySelector<HTMLElement>('.pl-banner-actions');
++  const review = document.querySelector<HTMLElement>('.pl-banner-review');
++  if (actions) actions.hidden = false;
++  if (review) review.hidden = state !== 'complete';
++}
++
++// Exposed for a simple local unit test. No new Amazon tab is created.
++export function returnToAmazonOrders(location: Pick<Location, 'pathname' | 'reload' | 'assign'>): void {
++  const orderPage = /^\/(?:gp\/(?:css|your-account|legacy)\/order-history|your-orders(?:\/orders)?)(?:\/|$)/.test(location.pathname);
++  if (orderPage) location.reload();
++  else location.assign('https://www.amazon.com/gp/css/order-history');
++}
+diff --git a/src/js/control.ts b/src/js/control.ts
+index 09a2f84f491319719544f91b12e8aae1cd938ce4..93802c3633d74b571098c32b0185ae5b8763e225 100644
+--- a/src/js/control.ts
++++ b/src/js/control.ts
+@@ -1,367 +1,107 @@
+-/* Copyright(c) 2019 Philip Mulcahy. */
++/* Purchase Ledger integration, US Tax Guide. Apache-2.0. */
+ 
+-'use strict';
++import { STAGED_KEY } from './ledger_bridge';
++import { recentCalendarDays } from './ledger_period';
+ 
+-import $ from 'jquery';
+-import * as settings from './settings';
+-import * as util from './util';
+-import * as git_hash from '../generated/git_hash';
+-import * as periods from './periods';
+-import { ScrapeSnapshot, ScrapeState } from './scrape';
++const $ = (id: string) => document.getElementById(id)!;
++const status = $('status');
++const start = $('start') as HTMLButtonElement;
++const period = $('period') as HTMLSelectElement;
++const stop = $('stop') as HTMLButtonElement;
++let connected = true;
++let active = false;
++const port = chrome.runtime.connect({name: 'azad_control'});
+ 
+-interface BackgroundMessage {
+-  action: string;
+-  statistics?: {
+-    QUEUED_COUNT: number;
+-    RUNNING_COUNT: number;
+-    [key: string]: number;
+-  };
+-  purpose?: string;
+-  authorisation_status?: boolean;
+-  active_label?: string;
+-  scrape?: ScrapeSnapshot;
++function say(text: string): void {
++  status.textContent = text;
+ }
+ 
+-$(document).ready(function() {
+-  $('body').on(
+-    'click',
+-    'a',
+-    function(event: JQuery.ClickEvent) {
+-      const a: HTMLAnchorElement = event.currentTarget as HTMLAnchorElement;
+-      const href: string|null = a.getAttribute('href');
+-      if (href !== null && typeof(href) != 'undefined') {
+-        chrome.tabs.create({url: href});
+-      }
+-      return false;
+-    }
+-  );
+-});
+-
+-function updateStateText(state_string: string) {
+-  console.log('updateStateText', state_string);
+-  $('#azad_state').text(state_string);
++function busy(value: boolean): void {
++  active = value;
++  start.disabled = value || !connected;
++  stop.disabled = !value || !connected;
++  period.disabled = value;
+ }
+ 
+-function activateIdle(): void {
+-  console.log('activateIdle');
+-  actionsShowOnly(['azad_clear_cache', 'azad_force_logout', 'azad_hide_controls']);
++const currentYear = new Date().getFullYear();
++for (let year = currentYear; year >= currentYear - 8; year--) {
++  const option = new Option(String(year), String(year));
++  period.add(option);
+ }
++busy(false);
+ 
+-function activateScrapingUI(years: number[] | string | undefined): void {
+-  console.log('activateScrapingUI');
+-  actionsShowOnly(['azad_stop', 'azad_hide_controls']);
++async function updateCollected(): Promise<void> {
+   try {
+-    const yearsText = typeof years !== 'undefined'
+-      ? (Array.isArray(years) ? years.join(',') : years)
+-      : '';
+-    updateStateText('scraping ' + yearsText);
+-  } catch (ex) {
+-    console.log('control.activateScrapingUI blew up with: ', ex);
+-  }
+-}
+-
+-function activateDone(purpose: string | undefined): void {
+-  console.log('activateDone');
+-  actionsShowOnly([
+-    'azad_clear_cache', 'azad_force_logout', 'azad_hide_controls'
+-  ]);
+-  updateStateText(purpose || '');
+-}
+-
+-function actionsShowOnly(button_ids: string[]): void {
+-  $('.azad_action').addClass('hidden');
+-  button_ids.forEach( id => $('#' + id).removeClass('hidden') );
+-}
+-
+-function showNormalPage(): void {
+-  pagesShowOnly(['azad_page_actions', 'azad_page_default']);
+-}
+-
+-function showExtensionPay(): void {
+-  pagesShowOnly(['azad_page_actions', 'azad_page_extensionpay']);
+-}
+-
+-function pagesShowOnly(button_ids: string[]): void {
+-  $('.azad_control_page').addClass('hidden');
+-  button_ids.forEach( id => $('#' + id).removeClass('hidden') );
+-}
+-
+-function handleScrapeState(scrape: ScrapeSnapshot): void {
+-  switch (scrape.state) {
+-    case ScrapeState.STARTING:
+-    case ScrapeState.RUNNING:
+-      activateScrapingUI(scrape.label);
+-      if (scrape.progress.phase) {
+-        updateStateText(`${scrape.label}: ${scrape.progress.phase}`);
+-      }
+-      break;
+-    case ScrapeState.COMPLETED:
+-      activateDone(scrape.label);
+-      break;
+-    case ScrapeState.ABORTED:
+-      activateIdle();
+-      updateStateText('Scrape cancelled');
+-      break;
+-    case ScrapeState.FAILED:
+-      activateIdle();
+-      updateStateText(
+-        scrape.error ? `Scrape failed: ${scrape.error}` : 'Scrape failed'
+-      );
+-      break;
++    const data = (await chrome.storage.local.get(STAGED_KEY))[STAGED_KEY];
++    $('collected').textContent = data && typeof data.count === 'number'
++      ? String(data.count) + ' order(s) ready · ' + (data.cancelled || 0) + ' cancelled (no charge) · ' + (data.skipped || 0) + ' need review.' + (data.sourceWarnings?.length || data.skipped ? ' Check collection warnings.' : '')
++      : 'No collected orders waiting.';
++  } catch (_) {
++    $('collected').textContent = 'Could not check local collection.';
+   }
+ }
++void updateCollected();
++chrome.storage.onChanged.addListener((changes, area) => {
++  if (area === 'local' && STAGED_KEY in changes) void updateCollected();
++});
+ 
+-let background_port: chrome.runtime.Port|null = null;
+-function connectToBackground() {
+-  console.log('connectToBackground');
+-
+-  // @ts-expect-error: tsc objects to null first parameter for connect();
+-  background_port = chrome.runtime.connect(null, { name: 'azad_control' });
+-
+-  background_port.onDisconnect.addListener(() => {
+-    console.warn('AZAD_DIAGNOSTICS: control.ts background_port disconnected');
+-  });
+-
+-  background_port.onMessage.addListener( (msg: BackgroundMessage) => {
+-    switch(msg.action) {
+-      case 'statistics_update':
+-        console.info('control got statistics update');
+-        if (msg.statistics) {
+-          const text = Object.entries(msg.statistics)
+-          .map(([k,v]) => {return k + ':' + v;})
+-          .join('; ');
+-          $('#azad_statistics').text(text);
+-        }
+-        break;
+-      case 'authorisation_status':
+-        {
+-          console.info('control got authorisation_status message');
+-          const authorised = msg.authorisation_status ?? false;
+-          handleAuthorisationMessage(authorised);
+-        }
+-        break;
+-      case 'scrape_state':
+-        if (msg.scrape) {
+-          console.info('control got scrape_state message:', msg.scrape.state);
+-          handleScrapeState(msg.scrape);
+-        }
+-        break;
+-      case 'scrape_refused':
+-        {
+-          const activeLabel = msg.active_label || 'another scrape';
+-          console.info('control got scrape_refused message:', activeLabel);
+-          activateScrapingUI(activeLabel);
+-          updateStateText(`Already scraping ${activeLabel} — click Stop to cancel`);
+-        }
+-        break;
+-      default:
+-        console.warn('unknown action: ' + msg.action);
+-    }
+-  });
+-
+-  background_port.postMessage(
+-    {action: 'check_feature_authorized', feature_id: 'premium_preview'});
+-}
+-
+-function startPeriodsLoop(): void {
+-  let oldPeriods: number[] = [];
+-
+-  async function checkPeriods(): Promise<void> {
+-    const newPeriods: number[] = await periods.getPeriods(true);
+-
+-    if (!util.arrayEquals(newPeriods, oldPeriods)) {
+-      const months = newPeriods.filter(p => (p <= 12));
+-      const years = newPeriods.filter(p => (p >= 2000));
+-      oldPeriods = newPeriods;
+-      showMonthsButtons(months);
+-      showYearButtons(years);
+-    }
+-  }
+-
+-  checkPeriods();
+-  setInterval(checkPeriods, 1000);
+-}
+-
+-function handleAuthorisationMessage(authorised: boolean): void {
+-  const authorised_html = authorised ?
+-    'Preview/Premium features <b>enabled</b>' :
+-    'Preview/Premium features <b>disabled</b>';
+-
+-  $('#azad_extensionpay_status').html(authorised_html);
+-}
+-
+-function postToBackground(msg: Record<string, unknown>, label: string): void {
+-  if (!background_port) {
+-    console.warn(`${label}: background_port not set`);
++port.onMessage.addListener(message => {
++  if (message.action === 'scrape_refused') {
++    busy(true);
++    say('Another collection is running. Stop it before starting again.');
+     return;
+   }
++  if (message.action !== 'scrape_state' || !message.scrape) return;
++  const scrape = message.scrape;
++  const running = ['STARTING', 'RUNNING'].includes(scrape.state);
++  busy(running);
++  if (running) say('Collecting: ' + (scrape.progress?.phase || scrape.label));
++  else if (scrape.state === 'COMPLETED') {
++    say('Collection finished. Open Purchase Ledger to review.');
++    void updateCollected();
++  } else if (scrape.state === 'FAILED') say('Collection did not finish: ' + (scrape.error || 'unknown error'));
++  else if (scrape.state === 'ABORTED') say('Collection cancelled.');
++});
++port.onDisconnect.addListener(() => {
++  connected = false;
++  busy(false);
++  say('Connection closed. Reopen this popup.');
++});
+ 
++$('amazon').addEventListener('click', () => {
++  void chrome.tabs.create({url: 'https://www.amazon.com/gp/css/order-history'});
++});
++$('ledger').addEventListener('click', () => {
++  void chrome.tabs.create({url: chrome.runtime.getURL('ledger/index.html')});
++});
++stop.addEventListener('click', () => {
++  if (connected && active) port.postMessage({action: 'abort'});
++});
++start.addEventListener('click', async () => {
++  if (active || !connected) return;
++  busy(true);
+   try {
+-    console.log(label);
+-    background_port.postMessage(msg);
+-  } catch (ex) {
+-    console.warn(`${label} failed:`, ex);
+-  }
+-}
+-
+-function registerActionButtons() {
+-  try {
+-    const simpleActions: [string, string, string][] = [
+-      ['#azad_clear_cache', 'clear_cache', 'clear cache clicked'],
+-      ['#azad_force_logout', 'force_logout', 'force logout clicked'],
+-      ['#azad_payment_ui_button', 'show_payment_ui', 'show payment UI clicked'],
+-      ['#azad_extpay_login_button', 'show_extpay_login_ui', 'show extpay login clicked'],
+-      ['#azad_extpay_console_button', 'show_extpay_console', 'show extpay console clicked'],
+-    ];
+-
+-    for (const [selector, action, label] of simpleActions) {
+-      $(selector).on('click', () => postToBackground({ action }, label));
++    const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
++    if (!tab || typeof tab.id !== 'number' || !tab.url ||
++        new URL(tab.url).hostname !== 'www.amazon.com') {
++      throw new Error('First open your signed-in Amazon.com order history in this tab.');
+     }
+-
+-    $('#azad_stop').on('click', () => {
+-      console.log('stop clicked');
+-      handleStopClick();
+-    });
+-
+-    $('#azad_hide_controls').on('click', () => {
+-      console.log('closing popup');
+-      window.close();
+-    });
+-  } catch(ex) {
+-    console.warn('registerActionButtons caught: ' + ex);
+-  }
+-}
+-
+-function registerPageButtons(): void {
+-  showNormalPage();
+-  $('#azad_switch_extensionpay').on('click', () => {
+-    showExtensionPay();
+-  });
+-
+-  $('#azad_switch_default').on('click', () => {
+-    showNormalPage();
+-  });
+-}
+-
+-function renderPeriodButtons(
+-  buttonClass: string,
+-  values: number[],
+-  formatLabel: (v: number) => string,
+-  handler: (evt: JQuery.TriggeredEvent<HTMLElement, undefined, HTMLElement, HTMLElement>) => Promise<void>,
+-): void {
+-  $(`.${buttonClass}`).remove();
+-  values.forEach(v => {
+-    $('#azad_year_list').append(
+-      `<button class="${buttonClass}" value="${v}">${formatLabel(v)}</button>`
+-    );
+-  });
+-  $(`.${buttonClass}`).on('click', handler);
+-}
+-
+-function showYearButtons(years: number[]) {
+-  console.log('show year buttons', years);
+-  maybeShowMissingYearsMessage(years.length > 0);
+-  renderPeriodButtons(
+-    'azad_year_button',
+-    years.sort().reverse(),
+-    year => String(year),
+-    handleYearClick,
+-  );
+-}
+-
+-function maybeShowMissingYearsMessage(gotSomeYears: boolean) {
+-  document
+-    .getElementById('azad_year_missing_message')!
+-    .innerHTML = gotSomeYears ?
+-      '' :
+-      '<span>No scrapeable years found. ' +
+-      'It is likely you don\'t have a tab open that ' +
+-      'can see your amazon orders or it hasn\'t had enough time to find the ' +
+-      'available years yet. ' +
+-      'It needs to be open on your chosen ' +
+-      'amazon country site, <b>and</b> logged in to your account.</span>' +
+-      '<br/>' +
+-      'See <a href="https://github.com/philipmulcahy/azad/issues/280">' +
+-      'this article</a> for more.';
+-}
+-
+-function showMonthsButtons(month_counts: number[]): void {
+-  console.log('show month buttons', month_counts);
+-  renderPeriodButtons(
+-    'azad_months_button',
+-    month_counts.sort(),
+-    month_count => `${month_count}m`,
+-    handleMonthsClick,
+-  );
+-}
+-
+-async function startScrape(
+-  uiLabel: number[],
+-  payload: Record<string, unknown>,
+-  logLabel: string,
+-): Promise<void> {
+-  activateScrapingUI(uiLabel);
+-  const tableType = await settings.getString('azad_table_type');
+-  postToBackground(
+-    {
+-      ...payload,
+-      table_type: tableType,
+-      client: 'Azad UI',
+-    },
+-    logLabel,
+-  );
+-}
+-
+-async function handleYearClick(evt: JQuery.TriggeredEvent<HTMLElement, undefined, HTMLElement, HTMLElement>) {
+-  const button = evt.target as HTMLButtonElement;
+-  const year: number = parseInt(button.value);
+-  const years: number[] = [year];
+-  await startScrape(
+-    years,
+-    { action: 'scrape_years', years },
+-    `sending scrape_years ${year} message`,
+-  );
+-}
+-
+-function setVersion() {
+-  const elem = document.getElementById('azad_version');
+-  if (!elem) {
+-    return;
++    const previous = (await chrome.storage.local.get(STAGED_KEY))[STAGED_KEY];
++    if (previous?.count && !confirm('Replace the previous unimported collection?')) {
++      busy(false);
++      return;
++    }
++    const payload = {table_type: 'orders', client: 'Purchase Ledger', tab_id: tab.id};
++    if (period.value === 'recent') {
++      const range = recentCalendarDays(new Date(), 30);
++      port.postMessage({...payload, action: 'scrape_range',
++        start_date: range.start, end_date: range.end});
++    } else {
++      port.postMessage({...payload, action: 'scrape_years', years: [Number(period.value)]});
++    }
++    say('Starting collection. Keep the Amazon tab open.');
++  } catch (error) {
++    busy(false);
++    say(error instanceof Error ? error.message : 'Could not start collection.');
+   }
+-
+-  const text = git_hash.text();
+-  elem.textContent = text;
+-}
+-
+-async function handleMonthsClick(evt: JQuery.TriggeredEvent<HTMLElement, undefined, HTMLElement, HTMLElement>) {
+-  const button = evt.target as HTMLButtonElement;
+-  const month_count = Number(button.value);
+-  const end_date = new Date();
+-  const start_date = util.subtract_months(end_date, month_count);
+-  await startScrape(
+-    [month_count],
+-    { action: 'scrape_range', start_date, end_date },
+-    `sending scrape_range ${start_date} ${end_date} message`,
+-  );
+-}
+-
+-function handleStopClick() {
+-  postToBackground({ action: 'abort' }, 'sending abort message');
+-  activateIdle();
+-  updateStateText('Scrape cancelled');
+-}
+-
+-function init() {
+-  settings.startMonitoringSettingsStorage();
+-  settings.initialiseUi();
+-  settings.registerTableTypeRadioButtons();
+-  console.log('init');
+-  setVersion();
+-  activateIdle();
+-  connectToBackground();
+-  registerActionButtons();
+-  registerPageButtons();
+-  startPeriodsLoop();
+-}
+-
+-$(document).ready( () => init() );
++});
+diff --git a/src/js/inject.ts b/src/js/inject.ts
+index a8a2e2db34fb6cd41f989f25db69738c04c64717..0002ad0c92fe12e532761b37746c5ca7b05a4c92 100644
+--- a/src/js/inject.ts
++++ b/src/js/inject.ts
+@@ -15,20 +15,18 @@ import {dateToDateIsoString} from './date';
+ import * as git_hash from '../generated/git_hash';
+ import * as iframeWorker from './iframe-worker';
+ import * as notice from './notice';
+-import * as periods from './periods';
+ import * as pageType from './page_type';
+ import * as ports from './ports';
+ import * as request_scheduler from './request_scheduler';
+ import { ScrapeSnapshot, ScrapeState } from './scrape';
+-import * as signin from './signin';
+ import * as stats from './statistics';
+ import * as transaction from './transaction';
++import { makeCollection, STAGED_KEY } from './ledger_bridge';
+ import * as urls from './url';
+ 
+ let scheduler: request_scheduler.IRequestScheduler | null = null;
+ let stats_timeout: NodeJS.Timeout | null = null;
+ let activeScrapeId: string | null = null;
+-const SITE: string = urls.getSite();
+ let _stats = new stats.Statistics();
+ 
+ function isCurrentScrape(scrapeId: string | undefined): boolean {
+@@ -60,12 +58,16 @@ function handleScrapeState(scrape: ScrapeSnapshot): void {
+       if (activeScrapeId === scrape.id) {
+         activeScrapeId = null;
+         stopStatsTimeout();
++        azad_table.finishProgressBar();
++        banner.setBannerState('complete');
+       }
+       break;
+     case ScrapeState.ABORTED:
+       if (activeScrapeId === scrape.id) {
+         activeScrapeId = null;
+         stopStatsTimeout();
++        azad_table.finishProgressBar();
++        banner.setBannerState('cancelled');
+         banner.updateBannerStatus(`${scrape.label}: cancelled`);
+       }
+       break;
+@@ -74,6 +76,8 @@ function handleScrapeState(scrape: ScrapeSnapshot): void {
+         activeScrapeId = null;
+         stopStatsTimeout();
+         scheduler?.abort();
++        azad_table.finishProgressBar();
++        banner.setBannerState('failed');
+         banner.updateBannerStatus(
+           scrape.error
+             ? `${scrape.label}: failed (${scrape.error})`
+@@ -126,14 +130,14 @@ function resetScheduler(purpose: string): void {
+   setStatsTimeout();
+ }
+ 
+-async function reportScrapeComplete(scrapeId: string | undefined): Promise<void> {
++async function reportScrapeComplete(scrapeId: string | undefined, error?: string): Promise<void> {
+   if (!scrapeId) {
+     return;
+   }
+ 
+   try {
+     const bgPort = await ports.getBackgroundPort();
+-    bgPort?.postMessage({ action: 'scrape_complete', scrape_id: scrapeId });
++    bgPort?.postMessage({ action: 'scrape_complete', scrape_id: scrapeId, error });
+   } catch (ex) {
+     console.warn('failed to report scrape_complete', ex);
+   }
+@@ -156,16 +160,47 @@ async function fetchAndShowOrders(
+     resetScheduler(purpose);
+     const orderPromises = fetchOrders(getScheduler());
+ 
+-    return await azad_table.display(
+-      orderPromises,
+-      tableType,
+-      true,
+-      ports.getBackgroundPort,
+-      client,
++    if (client === 'Purchase Ledger' && tableType === 'orders') {
++      const collection = await makeCollection(
++        await orderPromises, purpose, () => isCurrentScrape(scrapeId),
++      );
++      if (!isCurrentScrape(scrapeId)) return undefined;
++      if (!collection.found) {
++        throw new Error('No orders returned. Check your Amazon history and sign-in, then try a shorter period.');
++      }
++      const warnings: string[] = [];
++      const pageFailures = _stats.get(stats.OStatsKey.LIST_PAGE_FAILURE_COUNT);
++      const headerWarnings = _stats.get(stats.OStatsKey.ORDER_HEADER_WARNING_COUNT);
++      if (pageFailures) warnings.push(`Amazon order-list retrieval reported ${pageFailures} page failure(s); collection may be incomplete.`);
++      if (headerWarnings) warnings.push(`${headerWarnings} source header warning(s); some order IDs or dates were unavailable.`);
++      if (getScheduler().get_signin_warned()) warnings.push('Amazon sign-in issues were reported. Confirm all orders against your history.');
++      collection.sourceWarnings = warnings;
++      await chrome.storage.local.set({[STAGED_KEY]: collection});
++      stopStatsTimeout();
++      azad_table.finishProgressBar();
++      banner.setBannerState('complete');
++      banner.updateBannerStatus(
++        `${collection.found} order(s) found · ${collection.count} collected · ${collection.cancelled} cancelled (no charge) · ${collection.skipped} need review. ${warnings.length || collection.skipped ? 'Collection warnings — verify completeness. ' : ''}Open Purchase Ledger to review.`,
++      );
++      await reportScrapeComplete(scrapeId);
++      return undefined;
++    }
++
++    const table = await azad_table.display(
++      orderPromises, tableType, true, ports.getBackgroundPort, client,
+       () => isCurrentScrape(scrapeId),
+     );
+-  } finally {
+     await reportScrapeComplete(scrapeId);
++    return table;
++  } catch (err) {
++    if (isCurrentScrape(scrapeId)) {
++      stopStatsTimeout();
++      azad_table.finishProgressBar();
++      banner.setBannerState('failed');
++      banner.updateBannerStatus('Collection did not finish. Open the plugin for details.');
++      await reportScrapeComplete(scrapeId, err instanceof Error ? err.message : 'Collection failed.');
++    }
++    return undefined;
+   }
+ }
+ 
+@@ -244,7 +279,6 @@ async function initialiseRootPage(): Promise<void> {
+   console.log('AZAD_DIAGNOSTICS: inject.ts root page registered with background port');
+ 
+   document.documentElement.setAttribute('data-azad-extension-id', chrome.runtime.id);
+-  void periods.advertisePeriods();
+ }
+ 
+ function handleMessageFromBackgroundToRootContentPage(msg: Record<string, unknown>): void {
+@@ -321,15 +355,17 @@ function handleMessageFromBackgroundToRootContentPage(msg: Record<string, unknow
+         document
+       );
+       break;
+-    case 'force_logout':
+-      signin.forceLogOut('https://' + SITE);
+-      break;
+     case 'scrape_state':
+       if (msg.scrape) {
+         handleScrapeState(msg.scrape as ScrapeSnapshot);
+       }
+       break;
+     case 'abort':
++      if (activeScrapeId) {
++        azad_table.finishProgressBar();
++        banner.setBannerState('cancelled');
++        banner.updateBannerStatus('Collection cancelled.');
++      }
+       activeScrapeId = null;
+       stopStatsTimeout();
+       if (scheduler) {
+diff --git a/src/js/ledger_bridge.ts b/src/js/ledger_bridge.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..5f60e7b2fc9a8138294cdbb96d15991351681696
+--- /dev/null
++++ b/src/js/ledger_bridge.ts
+@@ -0,0 +1,130 @@
++/* Purchase Ledger integration, US Tax Guide. Apache-2.0. */
++
++import type { LedgerOrderMetadata } from './ledger_order_status';
++
++export const STAGED_KEY = 'purchase-ledger-collected-v2';
++export interface LedgerOrder {
++  id(): Promise<string>;
++  date(): Promise<Date | null>;
++  total(): Promise<string>;
++  refund(): Promise<string>;
++  item_list(): Promise<{description: string}[]>;
++  ledgerMetadata?(): LedgerOrderMetadata;
++}
++
++export interface SkippedOrder {
++  orderId: string;
++  date: string;
++  reasons: string[];
++  items?: string;
++}
++
++export interface CancelledOrder {
++  orderId: string;
++  date: string;
++  items: string;
++}
++
++export interface Collection {
++  schema: 1;
++  collectedAt: string;
++  requested: string;
++  found: number;
++  count: number;
++  skipped: number;
++  cancelled: number;
++  cancelledDetails: CancelledOrder[];
++  skippedDetails?: SkippedOrder[];
++  sourceWarnings?: string[];
++  csv: string;
++}
++
++function cell(value: string): string {
++  return '"' + value.replace(/"/g, '""') + '"';
++}
++
++function isUsdAmount(value: string): boolean {
++  return /^(?:USD\s*|US\$\s*|\$\s*)?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(value.trim());
++}
++
++// One row per order, not per item: never multiply an order total by item count.
++// This is an internal transfer format, not a spreadsheet export.
++export async function makeCollection(
++  orders: LedgerOrder[],
++  requested: string,
++  isCurrent: () => boolean,
++): Promise<Collection> {
++  if (orders.length > 20000) {
++    throw new Error('Too many orders for one import; choose a shorter period.');
++  }
++  const header = ['Order ID','Order Date','Items','Order Total','Refund','Currency','Merchant'];
++  const lines = [header.map(cell).join(',')];
++  let skipped = 0;
++  let cancelled = 0;
++  const cancelledDetails: CancelledOrder[] = [];
++  const skippedDetails: SkippedOrder[] = [];
++  for (const order of orders) {
++    if (!isCurrent()) throw new Error('Collection cancelled.');
++    // Preserve available identifying fields even if one detail getter rejects.
++    const [idResult, dateResult, totalResult, refundResult, itemsResult] = await Promise.allSettled([
++      Promise.resolve().then(() => order.id()),
++      Promise.resolve().then(() => order.date()),
++      Promise.resolve().then(() => order.total()),
++      Promise.resolve().then(() => order.refund()),
++      Promise.resolve().then(() => order.item_list()),
++    ] as const);
++    const id = idResult.status === 'fulfilled' ? idResult.value : '';
++    const date = dateResult.status === 'fulfilled' ? dateResult.value : null;
++    const total = totalResult.status === 'fulfilled' ? totalResult.value : '';
++    const refund = refundResult.status === 'fulfilled' ? refundResult.value : '';
++    const description = itemsResult.status === 'fulfilled' && Array.isArray(itemsResult.value) ? itemsResult.value
++      .map(item => typeof item?.description === 'string' ? item.description.trim() : '').filter(Boolean).join('; ') : '';
++    const validId = typeof id === 'string' && !!id && !id.includes('?');
++    const validDate = date instanceof Date && Number.isFinite(date.getTime());
++    const metadata: LedgerOrderMetadata = order.ledgerMetadata?.() ?? {cancelledUncharged: false, listItems: []};
++    const listDescription = Array.isArray(metadata.listItems) ? metadata.listItems.filter(s=>typeof s==='string'&&s.trim()).join('; ') : '';
++    const auditItems = (description || listDescription).slice(0,3000);
++    // A cancellation with a nonzero or unrecognized reported amount requires
++    // verification; do not silently suppress a possibly chargeable order.
++    const conflictingAmount = (value: unknown): boolean =>
++      typeof value === 'string' && !!value.trim() && (!isUsdAmount(value) || /[1-9]/.test(value.replace(/USD|US\$/g,'')));
++    const cancellationConflict = metadata.cancelledUncharged &&
++      (conflictingAmount(total) || conflictingAmount(refund) || conflictingAmount(metadata.listTotal));
++    const orderDate = validDate && date ? date.toISOString().slice(0,10) : '';
++    if (metadata.cancelledUncharged && !cancellationConflict && validId && validDate) {
++      cancelled++;
++      if (cancelledDetails.length < 100) cancelledDetails.push({orderId:id.slice(0,200),date:orderDate,items:auditItems});
++      continue;
++    }
++    const reasons: string[] = [];
++    if (cancellationConflict) reasons.push('Amazon reports cancellation without charge, but a reported amount conflicts; verify this order');
++    if (!validId) reasons.push('Order ID unavailable');
++    if (!validDate) reasons.push('Order date unavailable or invalid');
++    if (totalResult.status === 'rejected') reasons.push('Order total lookup failed');
++    else if (typeof total !== 'string' || !total.trim()) reasons.push('Order total unavailable');
++    else if (!isUsdAmount(total)) reasons.push('Order total is not a supported USD amount');
++    if (refundResult.status === 'rejected') reasons.push('Refund lookup failed');
++    else if (refund != null && typeof refund !== 'string') reasons.push('Refund data invalid');
++    if (itemsResult.status === 'rejected') reasons.push('Item details lookup failed');
++    else if (!description) reasons.push('Item description unavailable');
++    if (reasons.length) {
++      skipped++;
++      if (skippedDetails.length < 100) {
++        skippedDetails.push({orderId: validId ? id.slice(0,200) : '', date: orderDate, reasons, ...(auditItems ? {items:auditItems} : {})});
++      }
++      continue;
++    }
++    if (!date) continue; // Date validity was checked above.
++    lines.push([id, date.toISOString().slice(0,10), description.slice(0,3000),
++      total.trim(), typeof refund === 'string' ? refund.trim() : '', 'USD', 'Amazon'].map(cell).join(','));
++  }
++  if (!isCurrent()) throw new Error('Collection cancelled.');
++  const csv = lines.join('\r\n');
++  if (new TextEncoder().encode(csv).length > 5 * 1024 * 1024) {
++    throw new Error('Collection exceeds 5 MB; choose a shorter period.');
++  }
++  return {
++    schema: 1, collectedAt: new Date().toISOString(), requested, found: orders.length,
++    count: lines.length - 1, skipped, skippedDetails, cancelled, cancelledDetails, csv,
++  };
++}
+diff --git a/src/js/ledger_order_status.ts b/src/js/ledger_order_status.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..1adbd66bb241c16bf4a188341940ae3f2fbb596a
+--- /dev/null
++++ b/src/js/ledger_order_status.ts
+@@ -0,0 +1,25 @@
++/* Purchase Ledger integration, US Tax Guide. Apache-2.0. */
++export interface LedgerOrderMetadata {
++  cancelledUncharged: boolean;
++  listItems: string[];
++  listTotal?: string|null;
++}
++
++// Deliberately require the order-level statement, not the word "Cancelled",
++// a missing price, or cancellation of a single item in a multi-item order.
++export function isExplicitUnchargedCancellation(text: string): boolean {
++  const normalized = text.replace(/\s+/g, ' ');
++  if (/\b(?:part|some|portion|items?) of your order (?:was|were|has been) cancell?ed/i.test(normalized)) return false;
++  return /your order (?:was|has been) cancell?ed[.!]?\s*you (?:have not been|haven['’]t been|were not) charged for this order\b/i.test(normalized);
++}
++
++export function readOrderCardMetadata(card: HTMLElement): LedgerOrderMetadata {
++  const cancelledUncharged = isExplicitUnchargedCancellation(card.textContent || '') ||
++    isExplicitUnchargedCancellation(card.innerText || '');
++  const listItems = Array.from(new Set(
++    Array.from(card.querySelectorAll<HTMLAnchorElement>('a[href*="/dp/"],a[href*="/gp/product/"],a[href*="/gp/aw/d/"]'))
++      .map(a => (a.textContent || '').replace(/\s+/g, ' ').trim())
++      .filter(s => s && !/^(?:buy (?:it )?again|view (?:item|product)(?: details)?|product details|see (?:item|product)|shop now)$/i.test(s))
++  )).slice(0,100).map(s=>s.slice(0,600));
++  return {cancelledUncharged,listItems};
++}
+diff --git a/src/js/ledger_period.ts b/src/js/ledger_period.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..ba36f7a6835db226563499ac8106803ccfe0f4d9
+--- /dev/null
++++ b/src/js/ledger_period.ts
+@@ -0,0 +1,18 @@
++/* Purchase Ledger integration, US Tax Guide. Apache-2.0. */
++
++// Order headers parse normalized YYYY-MM-DD as UTC midnight. Use UTC date
++// boundaries based on the user's LOCAL calendar day, never local timestamps.
++export function recentCalendarDays(now: Date, days: number): {start: string; end: string} {
++  if (!Number.isInteger(days) || days < 1 || !Number.isFinite(now.getTime())) {
++    throw new Error('Invalid calendar period.');
++  }
++  const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
++  return {
++    start: new Date(Date.UTC(y,m,d-days+1)).toISOString(),
++    end: new Date(Date.UTC(y,m,d,23,59,59,999)).toISOString(),
++  };
++}
++
++export function orderInYear(date: Date | null, year: number): boolean {
++  return date !== null && Number.isFinite(date.getTime()) && date.getUTCFullYear() === year;
++}
+diff --git a/src/js/order.ts b/src/js/order.ts
+index cbbcc05ebbe840e1f15f72aafce5a699cc78b7ff..38c5d66e1ab0f636ecd8b1de3ee2a68caba08e2e 100644
+--- a/src/js/order.ts
++++ b/src/js/order.ts
+@@ -4,6 +4,7 @@
+ 
+ import * as azad_entity from './entity';
+ import * as date from './date';
++import { LedgerOrderMetadata } from './ledger_order_status';
+ import * as iframeWorker from './iframe-worker';
+ import * as item from './item';
+ import * as order_details from './order_details';
+@@ -14,6 +15,7 @@ import * as shipment from './shipment';
+ import * as request_scheduler from './request_scheduler';
+ import * as single_fetch from './single_fetch';
+ import * as strategy from './strategy';
++import * as stats from './statistics';
+ import * as timeout from './timeout';
+ import * as urls from './url';
+ import * as util from './util';
+@@ -40,6 +42,7 @@ export interface IOrder extends azad_entity.IEntity {
+   refund(): Promise<string>;
+   site(): Promise<string>;
+   total(): Promise<string>;
++  ledgerMetadata?(): LedgerOrderMetadata;
+   us_tax(): Promise<string>;
+   subscribe_and_save(): Promise<string>;
+   vat(): Promise<string>;
+@@ -148,6 +151,9 @@ class Order implements IOrder{
+   date(): Promise<Date|null> {
+     return Promise.resolve(this.impl.header.date);
+   }
++  ledgerMetadata(): LedgerOrderMetadata {
++    return this.impl.header.ledgerMetadata ?? {cancelledUncharged:false,listItems:[]};
++  }
+   total(): Promise<string> {
+     return this._detail_dependent_promise(detail => detail.total);
+   }
+@@ -260,13 +266,16 @@ async function fetchYear(
+   scheduler: request_scheduler.IRequestScheduler,
+   date_filter: date.DateFilter,
+ ): Promise<IOrder[]> {
+-  const headers: order_header.IOrderHeader[] = await olp.getHeaders(
+-    urls.getSite(),
+-    year,
+-    scheduler,
+-  );
+-  return headers.map(h => create(h, scheduler, date_filter))
+-                .filter(o => o) as IOrder[];
++  try {
++    const headers: order_header.IOrderHeader[] = await olp.getHeaders(
++      urls.getSite(), year, scheduler,
++    );
++    return headers.map(h => create(h, scheduler, date_filter))
++                  .filter(o => o) as IOrder[];
++  } catch (err) {
++    scheduler.stats().increment(stats.OStatsKey.LIST_PAGE_FAILURE_COUNT);
++    throw err;
++  }
+ }
+ 
+ export async function getOrdersByYear(
+@@ -296,8 +305,8 @@ export async function getOrdersByRange(
+   date_filter: date.DateFilter,
+ ): Promise<IOrder[]> {
+   console.assert(start_date < end_date);
+-  const start_year = start_date.getFullYear();
+-  const end_year = end_date.getFullYear();
++  const start_year = start_date.getUTCFullYear();
++  const end_year = end_date.getUTCFullYear();
+ 
+   const years: number[] = [];
+   for (let y=start_year; y<=end_year; y++) {
+diff --git a/src/js/order_header.ts b/src/js/order_header.ts
+index 607ebbb8b12d98a5b2775eaf91fff8dc664a5a6e..d2219ab2421e513d7312bf13cd68498e7cdae6b7 100644
+--- a/src/js/order_header.ts
++++ b/src/js/order_header.ts
+@@ -1,6 +1,7 @@
+ /* Copyright(c) 2023-5 Philip Mulcahy. */
+ 
+ import * as date from './date';
++import { LedgerOrderMetadata, readOrderCardMetadata } from './ledger_order_status';
+ import * as extraction from './extraction';
+ import * as strategy from './strategy';
+ import * as urls from './url';
+@@ -15,6 +16,7 @@ export interface IOrderHeader {
+   payments_url: string;
+   total: string|null;
+   who: string|null;
++  ledgerMetadata?: LedgerOrderMetadata;
+ }
+ 
+ export function extractOrderHeader(
+@@ -202,5 +204,6 @@ function reallyExtractOrderHeader(
+     payments_url: payments_url,
+     total: total,
+     who: who,
++    ledgerMetadata: {...readOrderCardMetadata(elem), listTotal: total},
+   };
+ }
+diff --git a/src/js/order_impl.ts b/src/js/order_impl.ts
+index 1a1a396840e0d80088e42b1db68c9723fc895dcd..2dc6fa0b5c4dd6a5d1cbb07302fd9ad18fb4da99 100644
+--- a/src/js/order_impl.ts
++++ b/src/js/order_impl.ts
+@@ -35,9 +35,6 @@ export class OrderImpl {
+       scheduler,
+     );
+ 
+-    this.payments_promise = pmt.fetch_payments(
+-      scheduler,
+-      this.header,
+-    );
++    // Purchase Ledger does not request payment instrument information.
+   }
+ }
+diff --git a/src/js/order_list_page.ts b/src/js/order_list_page.ts
+index 29891676b38ac845692a55ed227d7a67b97f284a..80e5a6bcea7da4f4948ede12fcd45d349f3500f5 100644
+--- a/src/js/order_list_page.ts
++++ b/src/js/order_list_page.ts
+@@ -3,6 +3,7 @@
+ import * as business from './business';
+ import * as extraction from './extraction';
+ import * as order_header from './order_header';
++import { orderInYear } from './ledger_period';
+ import * as request from './request';
+ import * as request_scheduler from './request_scheduler';
+ import * as sprintf from 'sprintf-js';
+@@ -74,7 +75,7 @@ async function get_page_of_headers(
+ 
+   const pdp = request.makeAsyncDynamicRequest(
+     url,
+-    'get_page_of_headers',
++    'get_page_of_headers_ledger_v024',
+     (evt) => translateOrdersPage(evt, year.toString()),
+     pageReadyXpath,
+     scheduler,
+@@ -310,7 +311,7 @@ function reportFailedPages(
+     return;
+   }
+ 
+-  for (let i = 0; i < failed.length; i++) {
++  for (let i = 0; i < Math.max(failed.length, truncations.length); i++) {
+     scheduler.stats().increment(statistics.OStatsKey.LIST_PAGE_FAILURE_COUNT);
+   }
+ 
+@@ -338,7 +339,7 @@ export async function getHeaders(
+       );
+     } catch (ex) {
+       console.error('[ERROR] fetchHeadersForTemplate threw:', ex);
+-      return { headers: [], failedPageIndices: [], truncatedAt: null };
++      return { headers: [], failedPageIndices: [0], truncatedAt: 0 };
+     }
+   }
+ 
+@@ -358,7 +359,12 @@ export async function getHeaders(
+   reportFailedPages(year, results, scheduler);
+   const headers = results.flatMap(r => r.headers);
+   const deduped = dedupeHeaders(headers);
+-  const filtered = deduped.filter(oh => oh.date?.getFullYear() == year);
++  const unidentified = headers.filter(h => !h.date || !Number.isFinite(h.date.getTime()) || !h.id || h.id.includes('?')).length;
++  if (unidentified) {
++    scheduler.stats().set(statistics.OStatsKey.ORDER_HEADER_WARNING_COUNT,
++      scheduler.stats().get(statistics.OStatsKey.ORDER_HEADER_WARNING_COUNT) + unidentified);
++  }
++  const filtered = deduped.filter(oh => orderInYear(oh.date, year));
+   return filtered;
+ }
+ 
+diff --git a/src/js/settings.ts b/src/js/settings.ts
+index 5269c328d043321ae3f86cd0d7cb6017f4fb4106..5ec0006bddf7b71753c771c4f44f46429b4f5fa8 100644
+--- a/src/js/settings.ts
++++ b/src/js/settings.ts
+@@ -206,7 +206,7 @@ export async function registerTableTypeRadioButtons() {
+ export function initialiseUi(): Promise<void> {
+   console.info('settings.initialiseUi() starting');
+   return new Promise<void>( function( resolve ) {
+-    chrome.storage.sync.get(
++    chrome.storage.local.get(
+       EXTENSION_KEY,
+       async function(entries) {
+         const settings = getSettings(entries);
+@@ -235,7 +235,7 @@ function store<T>(key: string, value: T): Promise<void> {
+     .then(
+       () =>
+         new Promise<void>(function(resolve, reject) {
+-          chrome.storage.sync.get(
++          chrome.storage.local.get(
+             EXTENSION_KEY,
+             function(entries) {
+               const settings = getSettings(entries);
+@@ -243,7 +243,7 @@ function store<T>(key: string, value: T): Promise<void> {
+               const stringified_settings = JSON.stringify(settings);
+               const updated_entry: Record<string, string> = {};
+               updated_entry[EXTENSION_KEY] = stringified_settings;
+-              chrome.storage.sync.set(
++              chrome.storage.local.set(
+                 updated_entry,
+                 function() {
+                   if (chrome.runtime.lastError) {
+@@ -276,7 +276,7 @@ export function getString(key: string): Promise<string> {
+ 
+ export function get<T>(key: string): Promise<T> {
+   return new Promise<T>( function( resolve ) {
+-    chrome.storage.sync.get(
++    chrome.storage.local.get(
+       EXTENSION_KEY,
+       function(entries) {
+         const settings = getSettings(entries);
+diff --git a/src/js/statistics.ts b/src/js/statistics.ts
+index aab35768151ea4466205c04b7db7ed6efab38242..dfb353eacabd72e70f23506656f54fee92b8f0d2 100644
+--- a/src/js/statistics.ts
++++ b/src/js/statistics.ts
+@@ -12,6 +12,7 @@ export const OStatsKey = {
+   PAGE_COUNT: 5,  // originally added to show progress of transaction scraping.
+   YEAR_COUNT: 6,  // originally added to show progress of transaction scraping.
+   LIST_PAGE_FAILURE_COUNT: 7,  // order list pages we gave up on.
++  ORDER_HEADER_WARNING_COUNT: 8, // unidentifiable or undated headers (may repeat across templates).
+ };
+ 
+ export type StatsKey = typeof OStatsKey[keyof typeof OStatsKey];
+@@ -29,6 +30,7 @@ export class Statistics {
+     [OStatsKey.PAGE_COUNT]: 0,
+     [OStatsKey.YEAR_COUNT]: 0,
+     [OStatsKey.LIST_PAGE_FAILURE_COUNT]: 0,
++    [OStatsKey.ORDER_HEADER_WARNING_COUNT]: 0,
+   };
+ 
+   increment(key: StatsKey): void {
+diff --git a/src/js/table.ts b/src/js/table.ts
+index d2f786532fc829a683385d2e22adb882d6d678c4..1df40ad4ca359799149d6bd6e7b09f6de9d710f2 100644
+--- a/src/js/table.ts
++++ b/src/js/table.ts
+@@ -375,15 +375,6 @@ async function reallyDisplay(
+     }
+   });
+ 
+-  (await getBackgroundPort())?.postMessage({
+-    action: 'remote_log_with_user_id',
+-    log_msg: {
+-      operation: `display.${tableType}`,
+-      status: 'complete',
+-      rowCount: (table.rows.length).toString(),
+-      client,
+-    },
+-  });
+ 
+   console.log('azad.reallyDisplay returning');
+   return table;
+@@ -548,3 +539,9 @@ export function updateProgressBar(statistics: stats.Statistics): void {
+ }
+ 
+ 
++
++
++export function finishProgressBar(): void {
++  progress_indicator = null;
++  document.querySelectorAll('.azad_progress_bar').forEach(el => el.remove());
++}
+diff --git a/src/ledger/app.mjs b/src/ledger/app.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5f00dd156c170e66a9c3f629b8a272bff482814c
+--- /dev/null
++++ b/src/ledger/app.mjs
+@@ -0,0 +1,138 @@
++import {CATEGORIES,PURPOSES,SCHEMA,parseCSV,suggestMapping,normalizeRows,totals,money,exportCSV,norm} from './core.mjs';
++import {saveCsv} from './vendor/azad-local.mjs';
++import DEMO from './demo.mjs';
++const $ = id=>document.getElementById(id);
++const KEY='purchase-ledger-v1';
++const STAGED_KEY='purchase-ledger-collected-v2';
++let state={rows:[],issues:[],source:'',demo:false,mode:'order',subtractRefund:false};
++let pending=null,page=0;const PAGE=50;
++function message(text='',kind=''){const e=$('message');e.textContent=text;e.className='message'+(kind?' '+kind:'');e.hidden=!text;}
++function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch{message('Unable to save locally. Export before closing or reloading.','warning');return false;}}
++function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.rows)&&Array.isArray(v.issues))state=v;}catch{message('Stored data could not be opened. Import a new file.','warning');}}
++function option(value,label=value){const o=document.createElement('option');o.value=value;o.textContent=label;return o;}
++function make(tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
++function refreshYears(){const selected=$('year').value;const years=[...new Set(state.rows.map(r=>r.date.slice(0,4)))].sort().reverse();$('year').replaceChildren(option('all','All years'),...years.map(y=>option(y)));$('year').value=years.includes(selected)?selected:'all';}
++function yearRows(){return state.rows.filter(r=>$('year').value==='all'||r.date.startsWith($('year').value));}
++function filtered(){const q=$('search').value.trim().toLowerCase(),p=$('purpose-filter').value;return yearRows().filter(r=>(p==='all'||(p==='excluded'?r.excluded:r.purpose===p&&!r.excluded))&&(!q||[r.description,r.merchant,r.orderId,r.notes,r.category].some(v=>String(v).toLowerCase().includes(q))));}
++function updateSummary(){const t=totals(yearRows());$('total').textContent=money(t.total);$('business').textContent=money(t.business);$('personal').textContent=money(t.personal);$('review').textContent=money(t.review);$('count').textContent=t.count+' included · '+t.excluded+' excluded';$('review-count').textContent=t.reviewCount+' unclassified';}
++function refreshIssues(){const sourceWarnings=state.collectionWarnings||[];const a=state.issues||[];$('issues-panel').hidden=!(a.length||sourceWarnings.length);$('issues-summary').textContent=(a.length+sourceWarnings.length)+' warning'+(a.length+sourceWarnings.length===1?'':'s')+(a.length>100?' (first 100 shown)':'');$('issues-list').replaceChildren(...sourceWarnings.map(x=>make('li','Collection: '+x)),...a.slice(0,100).map(x=>make('li','CSV row '+x.line+': '+x.reason)));}
++function selectedControl(items,value,label,change){const s=document.createElement('select');s.setAttribute('aria-label',label);s.append(...items.map(v=>option(v)));s.value=value;s.addEventListener('change',()=>change(s.value));return s;}
++function persistChange(r,key,val,rebuild=true){r[key]=val;save();if(rebuild)render();else updateSummary();}
++function render(){updateSummary();refreshIssues();refreshImportedAudit();const all=state.rows, list=filtered();const has=all.length>0;$('source-label').textContent=state.source?(state.demo?'SAMPLE · ':'')+state.source+' · '+all.length+' records · '+(state.collectionWarnings?.length?'COLLECTION WARNINGS · ':'')+(state.subtractRefund?'refunds subtracted':'reported amount'):'No file imported';
++ $('empty').hidden=has;$('table-wrap').hidden=!has;$('table-footer').hidden=!has;$('export-all').disabled=yearRows().length===0;$('export-business').disabled=!yearRows().some(r=>r.purpose==='Business'&&!r.excluded);
++ const maxPage=Math.max(0,Math.ceil(list.length/PAGE)-1);page=Math.min(page,maxPage);const slice=list.slice(page*PAGE,(page+1)*PAGE);const tbody=$('rows');tbody.replaceChildren();
++ for(const r of slice){const tr=make('tr');if(r.excluded)tr.className='excluded';
++ const date=make('td');date.append(make('strong',r.date),make('small',r.orderId||'No order ID'));
++ const desc=make('td');desc.append(make('strong',r.merchant),make('span',r.description,'description'));if(r.status)desc.append(make('small',r.status));if(r.flag)desc.append(make('small',r.flag,'flag'));
++ const amount=make('td',money(r.net),'amount');if(state.subtractRefund&&r.refund)amount.append(make('small','Gross '+money(r.amount)),make('small','Refund '+money(r.refund)));else if(r.refund)amount.append(make('small','Reported refund '+money(r.refund)));
++ const purpose=make('td');purpose.append(selectedControl(PURPOSES,r.purpose,'Purpose for row '+r.sourceLine,v=>persistChange(r,'purpose',v)));
++ const cat=make('td');cat.append(selectedControl(CATEGORIES,r.category,'Category for row '+r.sourceLine,v=>persistChange(r,'category',v)));let note=document.createElement('input');note.type='text';note.className='notes';note.placeholder='Notes (optional)';note.value=r.notes;note.maxLength=500;note.setAttribute('aria-label','Notes for row '+r.sourceLine);note.addEventListener('change',()=>persistChange(r,'notes',note.value,false));cat.append(note);
++ const inc=make('td');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!r.excluded;cb.setAttribute('aria-label','Include row '+r.sourceLine);cb.addEventListener('change',()=>{if(cb.checked&&r.flag&&!confirm('Include this flagged record after checking the source amount and any duplicates?')){cb.checked=false;return;}persistChange(r,'excluded',!cb.checked);});inc.append(cb);
++ tr.append(date,desc,amount,purpose,cat,inc);tbody.append(tr);}
++ if(!slice.length&&has){const tr=make('tr'),td=make('td','No matching records.');td.colSpan=6;tr.append(td);tbody.append(tr);}
++ $('visible-count').textContent=list.length?(page*PAGE+1)+'–'+Math.min((page+1)*PAGE,list.length)+' of '+list.length+' records':'0 matching records';
++ $('prev').disabled=page===0;$('next').disabled=page>=maxPage;
++}
++function startImport(text,filename,demo=false){
++ pending=null;
++ try{const parsed=parseCSV(text);pending={parsed,filename,demo};$('import-meta').textContent=filename+' · '+parsed.rows.length+' data rows';const mapping=suggestMapping(parsed.headers);const panel=$('mapping');panel.replaceChildren();
++ for(const [key,spec] of Object.entries(SCHEMA)){const label=make('label',spec.label+(spec.required?' *':''));const sel=make('select');sel.id='map-'+key;sel.append(option('-1',spec.required?'Choose column…':'Not included'));parsed.headers.forEach((h,i)=>sel.append(option(String(i),h||'(Unnamed column '+(i+1)+')')));sel.value=String(mapping[key]);label.append(sel);panel.append(label);}
++ $('row-mode').value=parsed.headers.some(h=>norm(h)==='unit price'||norm(h)==='total price'||norm(h)==='product name')?'item':'order';
++ $('subtract-refund').checked=false;$('merchant-default').value='Amazon';
++ const table=make('table'),thead=make('thead'),tr=make('tr');for(const h of parsed.headers.slice(0,10))tr.append(make('th',h));thead.append(tr);table.append(thead);const tb=make('tbody');for(const row of parsed.rows.slice(0,3)){const tr=make('tr');for(const cell of row.slice(0,10)){const td=make('td',cell);td.title=cell;tr.append(td);}tb.append(tr);}table.append(tb);$('preview').replaceChildren(make('p','Preview: first '+Math.min(3,parsed.rows.length)+' of '+parsed.rows.length+' records. Import & review shows every valid record.','hint'),table);
++ $('import-panel').hidden=false;message();$('import-panel').scrollIntoView({block:'start',behavior:'smooth'});
++ }catch(e){message(e.message||'Cannot read CSV.','error');}
++}
++$('file-input').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(file.size>5*1024*1024){message('File exceeds the 5 MB limit. Split the CSV into smaller files.','error');return;}try{startImport(await file.text(),file.name);}catch{message('Could not read the chosen file.','error');}});
++function demo(){startImport(DEMO,'sample-orders.csv',true);$('subtract-refund').checked=true;}
++$('demo').addEventListener('click',demo);$('empty-demo').addEventListener('click',demo);
++$('cancel-import').addEventListener('click',()=>{pending=null;$('import-panel').hidden=true;message();});
++$('confirm-import').addEventListener('click',()=>{
++ if(!pending)return;try{const map={};for(const key of Object.keys(SCHEMA))map[key]=Number($('map-'+key).value);
++ const normalized=normalizeRows(pending.parsed,map,{subtractRefund:$('subtract-refund').checked,merchantDefault:$('merchant-default').value.trim()||'Unknown',mode:$('row-mode').value});
++ if(!normalized.rows.length){message('No valid purchase records were found. '+(normalized.issues[0]?.reason||'Review column mapping.'),'error');return;}
++ if(state.rows.length&&!confirm('Replace all existing records and classifications with this new import? Export your existing records first if needed.'))return;
++ const collectedId=pending.collectionId;state={...normalized,source:pending.filename,demo:pending.demo,collectionWarnings:pending.collectionWarnings||[],collectionAudit:pending.collectionAudit||null};pending=null;$('import-panel').hidden=true;
++ $('search').value='';$('purpose-filter').value='all';page=0;refreshYears();$('year').value='all';const saved=save();if(saved && collectedId)void clearCollectedIfSame(collectedId);render();if(saved)message('Imported '+state.rows.length+' records. '+(state.issues.length+state.collectionWarnings.length?(state.issues.length+state.collectionWarnings.length)+' warning(s) — check Import review below. ':'')+'Review business purpose and any exclusions.',(state.issues.length||state.collectionWarnings?.length)?'warning':'');$('ledger').scrollIntoView({block:'start',behavior:'smooth'});
++ }catch(e){message(e.message||'Import failed.','error');}
++});
++for(const id of ['search','year','purpose-filter'])$(id).addEventListener(id==='search'?'input':'change',()=>{page=0;render();});
++$('prev').addEventListener('click',()=>{page--;render();});$('next').addEventListener('click',()=>{page++;render();});
++async function doExport(businessOnly){const data=yearRows();const suffix=$('year').value==='all'?'all-years':$('year').value;await saveCsv(exportCSV(data,{businessOnly}),'purchase-ledger-'+(state.demo?'sample-':'')+(businessOnly?'business-':'all-')+suffix+'.csv');message('Export created for '+suffix+'. '+(businessOnly?'Only included Business rows are exported.':'All rows for the selected year are exported, including marked exclusions.'));}
++$('export-all').addEventListener('click',()=>doExport(false));$('export-business').addEventListener('click',()=>doExport(true));
++$('clear-data').addEventListener('click',()=>{if(!state.rows.length){message('No local records to clear.');return;}if(!confirm('Permanently remove all purchase records and classifications from this extension? Export them first if needed.'))return;localStorage.removeItem(KEY);state={rows:[],issues:[],source:'',demo:false,mode:'order',subtractRefund:false};page=0;refreshYears();$('search').value='';$('purpose-filter').value='all';render();message('Local records cleared.');});
++load();refreshYears();render();
++
++async function getCollected(){
++ const data=(await chrome.storage.local.get(STAGED_KEY))[STAGED_KEY];
++ return data?.schema===1&&typeof data.csv==='string'&&(data.count>0||data.found>0)?data:null;
++}
++function orderAuditSummary(data){
++ const found=Number.isInteger(data.found)?data.found:(data.count||0)+(data.cancelled||0)+(data.skipped||0);
++ return found+' order(s) found · '+(data.count||0)+' ready · '+(data.cancelled||0)+' cancelled (not charged) · '+(data.skipped||0)+' need review';
++}
++function cancelledMessages(data){
++ return Array.isArray(data?.cancelledDetails)?data.cancelledDetails.slice(0,100):[];
++}
++function renderCancelled(prefix,data){
++ const details=cancelledMessages(data);
++ const count=data?.cancelled||0;
++ $(prefix+'-cancelled-details').hidden=!count;
++ $(prefix+'-cancelled-summary').textContent='Cancelled orders (not charged): '+count+' — excluded from purchase totals'+(count>details.length?' · first '+details.length+' details shown':'');
++ const nodes=details.map(d=>{
++  const li=make('li');
++  li.append(make('strong',(d.date||'Date unavailable')+' · '+(d.orderId||'Order ID unavailable')+' · Cancelled — not charged'),make('span',d.items||'Item names unavailable'));
++  return li;
++ });
++ if(count>details.length)nodes.push(make('li','Additional order details are unavailable; compare with Amazon.'));
++ $(prefix+'-cancelled-list').replaceChildren(...nodes);
++}
++function refreshImportedAudit(){
++ const data=state.collectionAudit;
++ $('imported-audit-panel').hidden=!data?.cancelled;
++ $('imported-audit-status').textContent=data?orderAuditSummary(data)+' · '+data.requested:'';
++ renderCancelled('imported',data);
++}
++function skippedMessages(data){
++ const details=Array.isArray(data?.skippedDetails)?data.skippedDetails.slice(0,100):[];
++ return details.map(d=>[d.date||'Date unavailable',d.orderId||'Order ID unavailable',Array.isArray(d.reasons)?d.reasons.join('; '):'Reason unavailable',d.items||'Item names unavailable'].join(' · '));
++}
++async function refreshCollected(){
++ try{
++  const data=await getCollected();
++  $('collection-status').textContent=data
++    ? orderAuditSummary(data)+' · '+data.requested+'. '+(data.skipped||data.sourceWarnings?.length?'Check collection warnings against Amazon. ':'Compare the count with your Amazon history. ')+(Array.isArray(data.sourceWarnings)?data.sourceWarnings.join(' '):'')
++    : 'No collected records waiting. Open Amazon.com, then use the Purchase Ledger toolbar icon.';
++  $('import-collected').disabled=!data?.count;$('discard-collected').disabled=!data;
++  renderCancelled('collection',data);
++  const messages=skippedMessages(data);
++  $('collection-skipped-details').hidden=!data?.skipped;
++  $('collection-skipped-summary').textContent=data?.skipped?('Orders needing review: '+data.skipped+' · '+messages.length+' reason details available'):'Orders needing review';
++  if (data?.skipped && messages.length<data.skipped) messages.push('Some details are unavailable. Recollect with this version or compare the original order history.');
++  $('collection-skipped-list').replaceChildren(...messages.map(x=>make('li',x)));
++ }catch{ $('collection-status').textContent='Unable to read collection.'; }
++}
++async function clearCollectedIfSame(id){
++ try{const data=await getCollected();if(data?.collectedAt===id)await chrome.storage.local.remove(STAGED_KEY);await refreshCollected();}catch{message('Ledger was saved, but the collected copy could not be discarded.','warning');}
++}
++$('open-amazon').addEventListener('click',()=>{void chrome.tabs.create({url:'https://www.amazon.com/gp/css/order-history'});});
++$('import-collected').addEventListener('click',async()=>{
++ try{
++  const data=await getCollected();if(!data?.count)return;
++  startImport(data.csv,'Amazon.com · '+data.requested);
++  if(!pending)return;
++  pending.collectionId=data.collectedAt;
++  pending.collectionAudit={requested:data.requested,found:data.found,count:data.count,cancelled:data.cancelled||0,skipped:data.skipped||0,cancelledDetails:cancelledMessages(data)};
++  pending.collectionWarnings=[...(data.skipped?[data.skipped+' source order(s) need review and were not imported.']:[]),...(Array.isArray(data.sourceWarnings)?data.sourceWarnings:[]),...skippedMessages(data).map(x=>'Order needing review: '+x)];
++  $('row-mode').value='order';$('subtract-refund').checked=false;
++  message('Review amounts as reported. Only subtract refunds if you verify that the original amount is gross; an empty refund is not a confirmed zero. '+(data.cancelled?data.cancelled+' cancelled order(s) were not charged and are excluded. ':'')+(data.skipped?data.skipped+' orders need review and were not imported. ':'')+(Array.isArray(data.sourceWarnings)?data.sourceWarnings.join(' '):''),'warning');
++ }catch(e){message(e.message||'Unable to import collection.','error');}
++});
++$('discard-collected').addEventListener('click',async()=>{
++ if(!confirm('Discard collected source data? Existing ledger records are not changed.'))return;
++ try{await chrome.storage.local.remove(STAGED_KEY);await refreshCollected();}catch{message('Unable to discard collection.','error');}
++});
++if(globalThis.chrome?.storage?.local){
++ chrome.storage.onChanged.addListener((changes,area)=>{if(area==='local'&&STAGED_KEY in changes)void refreshCollected();});
++ void refreshCollected();
++}
+diff --git a/src/ledger/core.mjs b/src/ledger/core.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..d635776daa6c996da30fb9b92576c3a6a4a9e51d
+--- /dev/null
++++ b/src/ledger/core.mjs
+@@ -0,0 +1,137 @@
++import {quoteCell, amazonOrderId} from './vendor/azad-local.mjs';
++export const CATEGORIES = [
++  'Uncategorized', 'Advertising', 'Car and truck expenses', 'Commissions and fees',
++  'Contract labor', 'Insurance', 'Legal and professional services', 'Office expenses',
++  'Rent or lease', 'Repairs and maintenance', 'Supplies', 'Taxes and licenses', 'Travel',
++  'Meals', 'Utilities', 'Other / review', 'Inventory / cost of goods sold', 'Asset / depreciation review'
++];
++export const PURPOSES = ['Review','Business','Personal'];
++export const LIMIT_ROWS=20000;
++export const SCHEMA = {
++  date: {label:'Purchase date', required:true, alternatives:['order date','date','purchase date','transaction date']},
++  description: {label:'Description / items', required:true, alternatives:['items','description','product name','item name','title','product title']},
++  amount: {label:'Purchase amount (USD)', required:true, alternatives:['order total','total','total price','item total','purchase amount','amount','total owed','grand total']},
++  orderId: {label:'Order ID', alternatives:['order id','order number','amazon order id','orderid']},
++  merchant: {label:'Merchant', alternatives:['merchant','seller','seller name','vendor','store']},
++  refund: {label:'Separate refund amount', alternatives:['refund','refund amount','refund total']},
++  currency: {label:'Currency', alternatives:['currency','currency code']},
++  status: {label:'Order status', alternatives:['order status','status']}
++};
++export function norm(v) { return String(v??'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' '); }
++export function parseCSV(text) {
++  text=String(text).replace(/^\uFEFF/,'');
++  let rows=[], row=[], cell='', quoted=false, afterQuote=false;
++  function pushCell(){row.push(cell);cell='';afterQuote=false;}
++  function pushRow(){pushCell();if(row.some(x=>x.trim()!=='')) rows.push(row);row=[];if(rows.length>LIMIT_ROWS+1)throw Error('This version accepts up to 20,000 data rows. Split larger files.');}
++  for(let i=0;i<text.length;i++){
++    const c=text[i];
++    if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else{quoted=false;afterQuote=true;}}else cell+=c;continue;}
++    if(c===',' ){pushCell();continue;}
++    if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;pushRow();continue;}
++    if(afterQuote){if(c===' '||c==='\t')continue;throw Error('Malformed CSV: unexpected text after a quoted cell.');}
++    if(c==='"'){if(cell.length!==0)throw Error('Malformed CSV: unexpected quotation mark.');quoted=true;continue;}
++    cell+=c;
++  }
++  if(quoted)throw Error('Malformed CSV: a quoted cell was not closed.');
++  if(row.length||cell.length||afterQuote)pushRow();
++  if(rows.length<2)throw Error('The file needs a header row and at least one purchase record.');
++  const headers=rows.shift().map(x=>x.trim());
++  if(headers.length<2)throw Error('This version supports comma-separated CSV files only.');
++  if(headers.length>150)throw Error('The file has too many columns.');
++  return {headers,rows};
++}
++export function suggestMapping(headers) {
++  const normalized=headers.map(norm), mapping={};
++  for(const [key,spec] of Object.entries(SCHEMA)){
++    mapping[key]=-1;
++    for(const alias of spec.alternatives){const pos=normalized.indexOf(alias);if(pos!==-1){mapping[key]=pos;break;}}
++  }
++  return mapping;
++}
++export function dateISO(value){
++  const s=String(value??'').trim();
++  const mk=(y,m,d)=>{
++    if(y<1900||y>2100||m<1||m>12||d<1||d>31)return null;
++    const date=new Date(Date.UTC(y,m-1,d));
++    if(date.getUTCFullYear()!==y||date.getUTCMonth()!==m-1||date.getUTCDate()!==d)return null;
++    return date.toISOString().slice(0,10);
++  };
++  let a=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ].*)?$/);
++  if(a)return mk(+a[1],+a[2],+a[3]);
++  a=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
++  if(a)return mk(+a[3],+a[1],+a[2]);
++  a=s.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
++  if(a){let m=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(a[1].slice(0,3).toLowerCase())+1;return mk(+a[3],m,+a[2]);}
++  return null;
++}
++export function cents(value,{optional=false}={}){
++  let s=String(value??'').trim();
++  if(!s||/^(n\/a|pending|-)$/i.test(s))return optional?null:null;
++  let neg=false;
++  if(s.startsWith('(')&&s.endsWith(')')){neg=true;s=s.slice(1,-1).trim();}
++  if(s.startsWith('-')){if(neg)return null;neg=true;s=s.slice(1).trim();}
++  s=s.replace(/^(?:USD\s*|US\$\s*|\$\s*)/i,'');
++  if(s.startsWith('-')){if(neg)return null;neg=true;s=s.slice(1);}
++  if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(s))return null;
++  const [a,b='']=s.replace(/,/g,'').split('.');
++  const n=Number(a)*100+Number(b.padEnd(2,'0'));
++  if(!Number.isSafeInteger(n)||n>1e11)return null;
++  return neg?-n:n;
++}
++export function normalizeRows(parsed,mapping,{subtractRefund=false,merchantDefault='Amazon',mode='order'}={}){
++  for(const [key,spec] of Object.entries(SCHEMA)){
++    if(spec.required&&!(mapping[key]>=0&&mapping[key]<parsed.headers.length))throw Error('Choose a column for '+spec.label+'.');
++  }
++  const selected=Object.values(mapping).filter(v=>v>=0);
++  if(new Set(selected).size!==selected.length)throw Error('A source column cannot be assigned to two different fields.');
++  if(subtractRefund&&mapping.refund<0)throw Error('Choose a refund column before subtracting refunds.');
++  const rows=[], issues=[], seen=new Map();
++  const val=(row,k)=>mapping[k]>=0?String(row[mapping[k]]??'').trim():'';
++  let malformed=0;
++  parsed.rows.forEach((raw,i)=>{
++    const line=i+2;
++    let issue=(message)=>issues.push({line,reason:message});
++    if(raw.length!==parsed.headers.length){issue('Column count differs from the header; skipped.');malformed++;return;}
++    const date=dateISO(val(raw,'date')), amount=cents(val(raw,'amount'));
++    const description=val(raw,'description');
++    const currency=val(raw,'currency');
++    if(currency&&!/^(USD|US\$|\$)$/i.test(currency)){issue('Non-USD currency; skipped.');return;}
++    const status=val(raw,'status');
++    if(/cancel(?:l)?ed|cancellation/i.test(status)){issue('Canceled order; skipped.');return;}
++    if(!date||amount===null||!description){issue('Missing or invalid date, amount or description; skipped.');return;}
++    const refundText=val(raw,'refund');
++    const refundRaw=cents(refundText,{optional:true});
++    const unknownRefund = mapping.refund>=0 && refundRaw===null;
++    const refund = refundRaw===null?null:Math.abs(refundRaw);
++    const unconfirmed = subtractRefund && unknownRefund;
++    if(subtractRefund&&refund!==null&&amount<0){issue('Negative purchase with separate refund; skipped to prevent double counting.');return;}
++    const net=subtractRefund&&refund!==null?amount-refund:amount;
++    const orderRaw=val(raw,'orderId');
++    const orderId=amazonOrderId(orderRaw)||orderRaw;
++    const merchant=val(raw,'merchant')||merchantDefault;
++    const dupKey=mode==='order'&&orderId?JSON.stringify(['order',orderId]):JSON.stringify([date,orderId,description,amount,refundRaw,merchant]);
++    const duplicate=seen.has(dupKey);
++    seen.set(dupKey,line);
++    if(duplicate)issue('Possible duplicate; kept but excluded from totals until reviewed.');
++    if(unconfirmed)issue('Refund missing or unknown; excluded until reviewed.');
++    rows.push({id:String(line),date,description:description.slice(0,3000),orderId:orderId.slice(0,200),merchant:merchant.slice(0,200),status:status.slice(0,200),amount,refund,net,purpose:'Review',category:'Uncategorized',notes:'',flag:duplicate?'Possible duplicate':unconfirmed?'Refund unknown':'',excluded:duplicate||unconfirmed,sourceLine:line});
++  });
++  return {rows,issues,malformed,mode,subtractRefund};
++}
++export function totals(rows){
++  const included=rows.filter(r=>!r.excluded);
++  const sum=(rs)=>rs.reduce((a,r)=>a+r.net,0);
++  return {total:sum(included),business:sum(included.filter(r=>r.purpose==='Business')),personal:sum(included.filter(r=>r.purpose==='Personal')),review:sum(included.filter(r=>r.purpose==='Review')),reviewCount:included.filter(r=>r.purpose==='Review').length,excluded:rows.length-included.length,count:included.length};
++}
++export function money(n){return (n/100).toLocaleString('en-US',{style:'currency',currency:'USD'});}
++export function exportCSV(rows,{businessOnly=false}={}){
++  const keys=['Date','Merchant','Order ID','Description','Purchase Amount USD','Refund USD','Net Amount USD','Purpose','Category','Notes','Source Row','Flag','Excluded'];
++  const output=[keys.map(v=>quoteCell(v)).join(',')];
++  const list=businessOnly?rows.filter(r=>r.purpose==='Business'&&!r.excluded):rows;
++  const dec = n=> n===null?'':(n/100).toFixed(2);
++  for(const r of list){
++    const data=[r.date,r.merchant,r.orderId,r.description,dec(r.amount),dec(r.refund),dec(r.net),r.purpose,r.category,r.notes,r.sourceLine,r.flag,r.excluded?'Yes':'No'];
++    output.push(data.map((v,i)=>quoteCell(v,![4,5,6,10].includes(i))).join(','));
++  }
++  return '\ufeff'+output.join('\r\n')+'\r\n';
++}
+diff --git a/src/ledger/demo.csv b/src/ledger/demo.csv
+new file mode 100644
+index 0000000000000000000000000000000000000000..e05f59266086da042c33f0370b46c1861d8a9746
+--- /dev/null
++++ b/src/ledger/demo.csv
+@@ -0,0 +1,9 @@
++order id,items,date,total,refund,currency
++111-1234567-1234567,Printer ink and paper,2026-01-15,48.99,0,USD
++111-1234567-1234568,Children's board game,2026-02-10,32.50,0,USD
++111-1234567-1234569,Car phone mount,2026-02-12,25.99,0,USD
++111-1234567-1234570,"Desk lamp, LED",2026-03-08,56.00,10.00,USD
++111-1234567-1234571,Office storage bins,2026-04-03,89.40,0,USD
++111-1234567-1234572,USB charging cables,2026-04-19,19.95,0,USD
++111-1234567-1234573,Kitchen utensils,2026-06-14,44.00,0,USD
++111-1234567-1234574,Laptop bag,2025-12-29,55.00,0,USD
+diff --git a/src/ledger/demo.mjs b/src/ledger/demo.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..2c6665b596d6af26455010876a85877bde93027d
+--- /dev/null
++++ b/src/ledger/demo.mjs
+@@ -0,0 +1 @@
++export default "order id,items,date,total,refund,currency\n111-1234567-1234567,Printer ink and paper,2026-01-15,48.99,0,USD\n111-1234567-1234568,Children's board game,2026-02-10,32.50,0,USD\n111-1234567-1234569,Car phone mount,2026-02-12,25.99,0,USD\n111-1234567-1234570,\"Desk lamp, LED\",2026-03-08,56.00,10.00,USD\n111-1234567-1234571,Office storage bins,2026-04-03,89.40,0,USD\n111-1234567-1234572,USB charging cables,2026-04-19,19.95,0,USD\n111-1234567-1234573,Kitchen utensils,2026-06-14,44.00,0,USD\n111-1234567-1234574,Laptop bag,2025-12-29,55.00,0,USD\n";
+diff --git a/src/ledger/icons/128.png b/src/ledger/icons/128.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..1bd65584f32efc585beef98ca52a27d05f819f96
+GIT binary patch
+literal 6070
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/ledger/icons/16.png b/src/ledger/icons/16.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..ed2e1d6f671ef66e73bfb2cb28c6cbe14b0c17e9
+GIT binary patch
+literal 740
+zcmV<A0vr8_P)<h;3K|Lk000e1NJLTq000mG000mO1^@s6AM^iV00083Nkl<Zc-nQ7
+z&1+m`6vlt&ecwCx-pPzf$F#9R#DKaG5j0jriBzzbpe`zgDlWQFiy{dA1I4)LMo@%o
+z1Xo266<qj1OQA*!b<x&^7HVlINMkFVcG^y6=H5H^zVC67gf^r;tF!u@=Q$t3nx<yY
+zzbV2_Yw{XFg*(ZJ`jC`f_4waUKKMBwN|5R4Q_<D&`XLvO?JdiSeh~x8oh6LK1yK~?
+zi_UjWqSsw#yuQ!HV|$CNTWxLjWd4<38L1U`Z!l{<f`YY5Rz`ewWQNN(nwr*Id#d8v
+z+b#&Z97X6CHF@o+CA;tCV-OOE{VgK`6c%jGxl0o)9DUl?(<~_Fd55Y24B%D47b%M;
+z?&j=8M;xsZ@}cm+y`EjqUPW)EGoZ%Zo-iQTDDcal2|t`n7_A312!o+8H#1;1_4u%H
+zz8e4rg;JP*x6OP31RxF2v%K}`1j~QLG}ExQBwe?$DpiOa^t*;5iw*Fr*{`=9kH0s`
+ziL(jKmS<QAvZ3j10B4nM&+_7d?R@g>7Oo8pGw)B*hy$k<E;8DxC@VokHv^1;es0)4
+zRq)eCmpS;&7!SR1Ka<-^j(+?PiBmK;7^D9`18bDfv%K(3pF=_Ua<R!5A6y}_N}gHb
+zc=Lg70Qex7xPo4d-8(XNKX(H%Lp6v=k`i3CX$uBHfe=(^rbF88EiC=J73wQoI6uLK
+z<!!juP0lUfL#H!JGcDF%C7`H7Ii|#O^?0TFZRtLL_~3rInWg&Djz2j3`y+%P%ub)-
+z`;(6{-ssEdNUkICFsR%WA%mag;kh%lL07(VNo!A*R~S*OQC6~;Mp^*S&tn=%K@|j5
+zAx#`*(fN_A{_1L=xv%Y1@3D7`VW(<Y3qd8ap3++Y)@x%>k*KUZ$H&{<h0~{>DE|Y%
+Wv@6Uu?JwK_0000<MNUMnLSTY>0$#BI
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/ledger/icons/32.png b/src/ledger/icons/32.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..b3203fe22893a8bb635652cef3033349ba66c1a3
+GIT binary patch
+literal 1636
+zcmV-q2AlbbP)<h;3K|Lk000e1NJLTq001BW001Be1^@s6b9#F8000InNkl<Zc-pO(
+zU5u4i6^5U+_x`@~Gv}OPm>C8rBvOc!@>iRhnuY{pMVeG&D_#(d(krw{(|DmZ5_JNN
+z(L`d@UYKey@oyqFKxqkPXj6@8w6z3kN*k;t7#tap4%1;~&N<)D-ph+KGmbC}GnAd2
+zo3(eo_ucPW=iO@wldD$^yCncD`Q-6(Sr@GFK6FA3>V=zGVig?X>~L(-(|><%&FIxw
+z6CYLs5<2gDxms)Qc|t|D6Y>>etmPIg4L*pNb0E)T{?hjbj@@^8l7vixFMr^TmDZFF
+zTUT8h@=-LTfU1aMZW1`Oz5s}bi7>88$j8rQ>Da>qFK&E;UNu6mn$;&yw>49J%|^A=
+zJ{?I#h(N@M(##xb?f{*y{zNXP6y*dJKvk8@M%6g@`o9v(-GfI~Uv})4kUsF{*Ic1%
+zb>4h86_FS~L>WtBRxKLh1B-^xU=W!b2~|OCVBk^*r!REVR!C755h3>3mCO~omlu<v
+zZ-YE8JzHLHE1LLCV++eQBml-tfPZ4$+x%qbek!G8{sI8a%<+|<f0l#C*HbGt@oFa0
+z8WBP^l;vZ0xHeZ<6O`o|lBraSC?OcW^s!f{RL99iDp(ul1@42PSQ+Qh`~SkTC)S~p
+z^^S;Yrp88HPAYd9?|qjTXFzqjgw6zvD4JW02?&a+wrWAI^P6_Ynt<jG5hXHV8iCd^
+z#9@N%aw0mTxH?S@6r`Y7r{D#y=L!l~g<J@UOx28DzfRTNxS|9TEAO0(+0)lSk_jTS
+z;0x^9KFr$N(>c|Ro6DbBipr5!%lzu#0%-R$tDt~Wxa?T5IO98Oh9J2W1dI~uhA(az
+zCC!DgroozPFDF3mVPQ4!*r!IIDa^&e+#LJ_&0%59^TZ>UXDNH27C7^IiGBT5zHt8-
+zZS8u)EVwxt3y`OV&;(<y-OasFZ1?o{S9xS_4;RiyTpn}mdh|TOzh43hE>b842oM?u
+zGcEtQ7mA%ZNB>x5$KD>iLT69T#+3=oQm|7Qp50Pg6bIgQe16Xoo_eMOQwjLc+RHt-
+z1)c-PYV6qCLmr?QDScnRz=NB{pkZcEY#s^(1<HZGm#Xv~t?}F|ZK%TIpBp9}vBd43
+z{lBmA<)^v<D91|QH!iUG-a6^9BQEDRuJKtn1*jXgZ64#^jSY-ZcKx!GAO5C;cu~f_
+zLkrmXqZW9r95~cF$mS2%$=|a$JGaMURs}?WOjvna#-ZJVe7biDZ=H+z?(aG{ai+kF
+zC(9_%S@ryO*G2AG-ypxz0&hLRygvmdeIOk-Ea}cUynB#4m!~vR;pp))^+Z^_z;k%_
+zAor~MANYLMoSGeL6<?PYi9Lg?zAa<uJ<GDLoadh$WbLYie02WcbM}E230fo;<sACv
+z1)e@yW5<?JR^6W9ZxVc71SUynU0Aj_<H^S^LER9>4E83$XC<Ih4P~pj0B!XJ20|wI
+zVFw6CKnYWClL8?ag0}LjDzn<LQ<WLbN~V#B%MGvr8b!hcnaC=X8m+@qaWK|nD|Kvc
+z2@~LQ{acC=m0=CJa+PVS3gtLMN=<(KhmY{|(T@^rz?7PpQUX!VFOF^Er_<x*25B(-
+z;J{Xn{B;AStwA}?rj(p^J3&2|Y}k#K%v+TtoHsUJsv%Rrs0z+{{&BI3eLvno-=FUW
+z;NbD~^nRwF*yZdwxRsaRUV*A`;I;MiZtF)x*|q;cPMlpv>^$2~eUL48zC&dF|22Gw
+zLw!2zq;OIIR%|`>eN*WEYMxxmL`>9jLB$8dcoNfIZXzfnjUok?V+87%qrKEbU@9&G
+zNp5K`CHNqWG>WtpQk)4>#-ys5D|AL78UESX{xv%-sHv>HbexcGw^3zb@JT9yQA9+b
+z6leHg2r87~7PyFBH(qca9}G$>g&-3Rsj4cuacxoX<Npa7wvU|Ys>|ezw(R47TOY-h
+z!^X9(2-y`>vsObkQ|mKRr#X9EM4XtYM#$@fnvFjE&lm1`wKbYen^qTZ`crqQy7XI$
+zZWDAV#&JuQdQ|nI7;`vljP4nD=|lgXHk@8Np5O7%KxdX_8$3xj-UBx~Bzv$HV~Rs6
+iS5BRMe#6D9vHlB@;|*B6izXoe0000<MNUMnLSTY|dk&WX
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/ledger/icons/48.png b/src/ledger/icons/48.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..32de929c2d9ed2dc13f97267946d25e81161f7f6
+GIT binary patch
+literal 2463
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/ledger/index.html b/src/ledger/index.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..903e709a2efb49ed75c421e7bfa4b66b124ddf63
+--- /dev/null
++++ b/src/ledger/index.html
+@@ -0,0 +1,50 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Purchase Ledger — US Tax Guide</title>
++<link rel="stylesheet" href="style.css">
++<script type="module" src="app.mjs"></script>
++</head>
++<body>
++<header class="header"><div class="header-inner"><div class="brand"><img src="icons/48.png" alt=""><div><b>Purchase Ledger</b><small>US TAX GUIDE</small></div></div><div class="header-right"><span class="privacy"><span class="dot"></span> Local only</span><span class="version">v0.2.5 · Test build</span></div></div></header>
++<main>
++<section class="intro"><div><p class="eyebrow">PURCHASE RECORDS</p><h1>Make your purchases<br>bookkeeping-ready.</h1><p class="intro-text">Import purchase records, identify business expenses, and export a clean annual report. Your data stays on this device.</p></div><div class="actions"><label class="btn primary" for="file-input"><span class="plus">+</span> Import CSV</label><input id="file-input" type="file" accept=".csv,text/csv" hidden><button class="btn" id="demo">Try sample data</button></div></section>
++<div id="message" role="status" class="message" hidden></div>
++<section class="panel" style="padding:16px;margin-bottom:14px" aria-label="Amazon collection">
++<div class="section-head"><div><h2>Amazon orders</h2><p id="collection-status">Collect on Amazon.com using the toolbar extension.</p></div><div class="right-actions"><button class="btn small" id="open-amazon">Open Amazon</button><button class="btn primary small" id="import-collected" disabled>Review collected orders</button><button class="btn small" id="discard-collected" disabled>Discard collection</button></div></div>
++<p class="hint">Collect from your own signed-in Amazon.com order history, then review the imported amounts and any refunds. Nothing is classified as a business expense automatically.</p>
++<details class="order-audit cancelled-audit" id="collection-cancelled-details" open hidden><summary id="collection-cancelled-summary">Cancelled orders (not charged)</summary><ul id="collection-cancelled-list"></ul></details>
++<details class="order-audit review-audit" id="collection-skipped-details" hidden><summary id="collection-skipped-summary">Orders needing review</summary><ul id="collection-skipped-list"></ul></details>
++</section>
++<section id="import-panel" class="panel import-panel" hidden>
++<div class="section-head"><div><h2>Review your import</h2><p id="import-meta"></p></div><button id="cancel-import" class="btn small">Cancel</button></div>
++<p class="hint">Select the columns in your CSV. Use one report with non-overlapping amounts; do not combine order totals and individual item totals. USD only.</p>
++<div id="mapping" class="mapping"></div>
++<div class="options">
++<label>Report rows<select id="row-mode"><option value="order">One row per order</option><option value="item">One row per item / transaction</option></select></label>
++<label>Default merchant<input id="merchant-default" value="Amazon" maxlength="100"></label>
++<label class="check"><input id="subtract-refund" type="checkbox"> Subtract separate refunds from purchase amount (only when original amount is gross)</label>
++</div>
++<div id="preview" class="preview"></div>
++<div class="import-footer"><p>Existing records are replaced only after confirmation. Dates in numeric MM/DD/YYYY format are interpreted as US dates.</p><button id="confirm-import" class="btn primary">Import & review</button></div>
++</section>
++<section id="summary" class="summary">
++<article class="metric"><span>Total included</span><strong id="total">$0.00</strong><small id="count">0 included records</small></article>
++<article class="metric business"><span>Business</span><strong id="business">$0.00</strong><small>Manually classified</small></article>
++<article class="metric"><span>Personal</span><strong id="personal">$0.00</strong><small>Manually classified</small></article>
++<article class="metric review"><span>Needs review</span><strong id="review">$0.00</strong><small id="review-count">0 unclassified</small></article>
++</section>
++<section class="panel" id="ledger">
++<div class="section-head"><div><h2>Purchase ledger</h2><p id="source-label">No file imported</p></div><div class="right-actions"><button id="export-all" class="btn small" disabled>Export all CSV</button><button id="export-business" class="btn primary small" disabled>Export business CSV</button></div></div>
++<div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search items, merchants, order IDs" aria-label="Search purchases"></label><label class="filter">Year<select id="year" aria-label="Filter year"><option value="all">All years</option></select></label><label class="filter">Purpose<select id="purpose-filter" aria-label="Filter purpose"><option value="all">All purposes</option><option>Review</option><option>Business</option><option>Personal</option><option value="excluded">Excluded</option></select></label></div>
++<div id="empty" class="empty"><div class="empty-icon" aria-hidden="true">≡</div><h3>Start with a purchase file</h3><p>Import an order-history CSV you already have, or try the example file to see how the ledger works.</p><button class="btn" id="empty-demo">Load example</button></div>
++<div id="table-wrap" class="table-wrap" hidden><table><thead><tr><th>Date / Order ID</th><th>Merchant & description</th><th class="amount">Amount (net)</th><th>Purpose</th><th>Category / notes</th><th>Include</th></tr></thead><tbody id="rows"></tbody></table></div>
++<div id="table-footer" class="table-footer" hidden><span id="visible-count"></span><div class="pagination"><button id="prev" class="btn small">Previous</button><button id="next" class="btn small">Next</button></div></div>
++</section>
++<section id="imported-audit-panel" class="panel audit-panel" hidden><div class="section-head"><div><h2>Amazon collection audit</h2><p id="imported-audit-status"></p></div></div><details class="order-audit cancelled-audit" id="imported-cancelled-details" open hidden><summary id="imported-cancelled-summary">Cancelled orders (not charged)</summary><ul id="imported-cancelled-list"></ul></details></section>
++<section id="issues-panel" class="panel issues" hidden><div class="section-head"><div><h2>Import review</h2><p id="issues-summary"></p></div></div><ul id="issues-list"></ul><p class="hint">Review original documents before relying on this report. Excluded rows are listed with an explicit marker in the full export.</p></section>
++<div class="foot"><p>For record organization, not a determination that an expense is tax-deductible. Verify source records and business purpose. Save exports before removing this extension.</p><button class="link-btn" id="clear-data">Clear local records</button></div>
++</main>
++<footer>Purchase Ledger · US Tax Guide <span>Independent, unaffiliated with Amazon. <a href="vendor/LICENSE-AZAD.txt" target="_blank" rel="noopener">Open-source license</a></span></footer>
++</body></html>
+diff --git a/src/ledger/style.css b/src/ledger/style.css
+new file mode 100644
+index 0000000000000000000000000000000000000000..4e04cb04c7701b22a08affd4532252303a5a2e35
+--- /dev/null
++++ b/src/ledger/style.css
+@@ -0,0 +1,30 @@
++:root{color-scheme:light;--ink:#17312d;--muted:#667b76;--bg:#f5f8f6;--paper:#fff;--line:#dce5e0;--teal:#17635a;--teal-dark:#104c44;--amber:#95621f;--soft:#eaf3ed;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
++*{box-sizing:border-box}
++body{margin:0;background:var(--bg);color:var(--ink);font-size:14px}
++[hidden]{display:none!important}
++.header{background:#fff;border-bottom:1px solid var(--line)}
++.header-inner{max-width:1280px;margin:auto;padding:17px 36px;display:flex;align-items:center;justify-content:space-between}
++.brand{display:flex;gap:12px;align-items:center}.brand img{width:40px;height:40px}.brand b{font-size:19px;letter-spacing:-.4px}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px;font-weight:700}
++.header-right{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--muted)}.privacy{background:#eaf6ed;color:#20664d;padding:6px 10px;border-radius:6px;font-weight:600;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:#2b8b58;border-radius:50%}
++main{max-width:1280px;margin:auto;padding:36px 36px 24px}.intro{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:26px;gap:24px}.eyebrow{font-size:11px;font-weight:750;letter-spacing:1.6px;color:var(--teal);margin:0 0 9px}.intro h1{font-size:36px;line-height:1.08;letter-spacing:-1.5px;margin:0 0 12px;font-weight:750}.intro-text{color:var(--muted);max-width:560px;line-height:1.55;margin:0;font-size:14px}.actions,.right-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
++.btn{border:1px solid #ccd9d3;background:#fff;color:var(--ink);padding:10px 14px;font-size:13px;font-weight:650;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;line-height:1.35;font-family:inherit;justify-content:center}.btn:hover{border-color:#8aa99a;background:#f7faf8}.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.primary:hover{background:var(--teal-dark)}.btn.small{padding:8px 11px;font-size:12px}.btn:disabled{opacity:.42;cursor:not-allowed}.plus{font-size:20px;line-height:1}.btn:focus-visible,input:focus-visible,select:focus-visible,.link-btn:focus-visible{outline:2px solid #26988a;outline-offset:2px}
++.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.metric{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px 20px;min-width:0}.metric span{color:var(--muted);font-size:12px;font-weight:600}.metric strong{display:block;font-size:25px;margin:9px 0 5px;letter-spacing:-.6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric small{color:var(--muted);font-size:11px}.metric.business{border-color:#c7e1d1;background:#f0f8f1}.metric.business strong{color:#247154}.metric.review strong{color:var(--amber)}
++.panel{border:1px solid var(--line);background:#fff;border-radius:11px;overflow:hidden;margin:0 0 17px}.section-head{padding:19px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.35px}.section-head p{font-size:12px;color:var(--muted);margin:6px 0 0;word-break:break-word}.toolbar{padding:11px 22px;border-top:1px solid #edf1ee;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fbfcfb}.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:white;border-radius:6px;min-width:200px;flex:1;padding:0 9px;color:var(--muted)}.search span{font-size:22px;line-height:1}.search input{flex:1;border:0;outline:0;background:transparent;width:100%;padding:9px 0;font:inherit;font-size:12px}.filter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}select,input:not([type=checkbox]):not([type=file]){font-family:inherit}select,input:not([type=checkbox]):not([type=file]):not([type=search]){border:1px solid #dce5e0;border-radius:6px;padding:8px;background:#fff;color:var(--ink);font-size:12px;max-width:100%}
++.empty{text-align:center;padding:58px 22px 64px}.empty-icon{margin:auto;width:52px;height:52px;border:1px solid #cfe2da;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--teal);background:#f1f8f4}.empty h3{font-size:17px;margin:15px 0 6px}.empty p{color:var(--muted);font-size:13px;margin:0 auto 18px;max-width:410px;line-height:1.5}
++.table-wrap{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;min-width:850px;font-size:12px}th{text-align:left;color:#5c7169;font-weight:650;background:#f5f8f6;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{padding-left:22px}th:last-child,td:last-child{padding-right:22px}td{padding:11px 12px;vertical-align:top;border-bottom:1px solid #edf1ee}tr:last-child td{border-bottom:0}td small{display:block;color:var(--muted);font-size:11px;margin-top:4px;overflow-wrap:anywhere}td strong{font-weight:650}td .description{display:block;max-width:370px;overflow-wrap:anywhere;line-height:1.4}td select{max-width:165px;padding:6px;font-size:12px}td .notes{display:block;width:165px;margin-top:5px}td.amount,th.amount{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.excluded{background:#fbf8f2;color:#836b48}.flag{color:#95621f!important;font-weight:600}.table-footer{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.pagination{display:flex;gap:7px}
++.message{padding:13px 16px;border:1px solid #bad9c6;border-radius:7px;background:#edf7ef;color:#174e36;margin:0 0 16px;line-height:1.45}.message.error{background:#fff2ef;border-color:#e9c8c0;color:#9e3929}.message.warning{background:#fff8ea;border-color:#e7d8b6;color:#825e20}
++.import-panel .hint,.import-footer{padding:0 22px}.hint{color:var(--muted);line-height:1.5;font-size:12px;margin:0 0 15px}.mapping{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 22px 18px}.mapping label,.options>label:not(.check){display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:650;color:var(--muted);min-width:0}.options{display:grid;grid-template-columns:1fr 1fr 2fr;align-items:end;gap:14px;padding:0 22px 18px}.check{display:flex;gap:8px;align-items:center;line-height:1.4;color:var(--muted);font-size:12px}.preview{overflow:auto;margin:0 22px 15px;border:1px solid var(--line);border-radius:6px}.preview table{min-width:600px}.preview td,.preview th{white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;padding:8px!important}.import-footer{padding:0 22px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px}.import-footer p{font-size:12px;color:var(--muted);max-width:540px}
++.issues ul{padding:0 22px 0 42px;margin:0 0 12px;color:var(--amber);line-height:1.65;font-size:12px}.issues .hint{padding:0 22px}.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--muted);font-size:11px;line-height:1.5}.foot p{max-width:760px}.link-btn{border:0;color:#8b4535;background:none;padding:8px;font:inherit;cursor:pointer;text-decoration:underline}.link-btn:hover{color:#ba2e18}
++footer{max-width:1280px;margin:auto;padding:12px 36px 24px;font-size:11px;color:#71857d;display:flex;justify-content:space-between;gap:14px}footer a{color:#486b5d}
++@media(max-width:880px){main{padding:24px 18px}.header-inner{padding:13px 18px}.intro{align-items:flex-start;flex-direction:column}.intro h1{font-size:31px}.summary{grid-template-columns:repeat(2,1fr)}.mapping{grid-template-columns:repeat(2,1fr)}.options{grid-template-columns:1fr 1fr}.options .check{grid-column:1/-1}footer{padding:12px 18px 24px}.section-head{flex-wrap:wrap}.version{display:none}}
++@media(max-width:480px){.metric{padding:14px}.metric strong{font-size:21px}.section-head,.toolbar{padding:14px}.mapping,.options{grid-template-columns:1fr}.import-footer,.foot,footer{align-items:flex-start;flex-direction:column}.header-right{gap:4px}.privacy{font-size:11px}}
++
++/* Order audit: routine cancelled orders are visually distinct from unresolved source issues. */
++.order-audit{border:1px solid #dce5df;border-radius:8px;margin:12px 0 0;padding:10px 14px;font-size:13px;overflow-wrap:anywhere}
++.order-audit summary{font-weight:650;cursor:pointer;line-height:1.5}
++.order-audit ul{padding:0 0 0 20px;margin:10px 0 2px;max-height:350px;overflow:auto}
++.order-audit li{margin:0 0 9px;line-height:1.5}
++.order-audit li strong,.order-audit li span{display:block}
++.cancelled-audit{background:#f2f8f4;border-color:#c4dfcc;color:#255b45}
++.review-audit{background:#fff8eb;border-color:#e8d3a9;color:#78501c}
++.audit-panel .order-audit{margin:0 22px 18px}
+diff --git a/src/ledger/vendor/LICENSE-AZAD.txt b/src/ledger/vendor/LICENSE-AZAD.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..8dada3edaf50dbc082c9a125058f25def75e625a
+--- /dev/null
++++ b/src/ledger/vendor/LICENSE-AZAD.txt
+@@ -0,0 +1,201 @@
++                                 Apache License
++                           Version 2.0, January 2004
++                        http://www.apache.org/licenses/
++
++   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++   1. Definitions.
++
++      "License" shall mean the terms and conditions for use, reproduction,
++      and distribution as defined by Sections 1 through 9 of this document.
++
++      "Licensor" shall mean the copyright owner or entity authorized by
++      the copyright owner that is granting the License.
++
++      "Legal Entity" shall mean the union of the acting entity and all
++      other entities that control, are controlled by, or are under common
++      control with that entity. For the purposes of this definition,
++      "control" means (i) the power, direct or indirect, to cause the
++      direction or management of such entity, whether by contract or
++      otherwise, or (ii) ownership of fifty percent (50%) or more of the
++      outstanding shares, or (iii) beneficial ownership of such entity.
++
++      "You" (or "Your") shall mean an individual or Legal Entity
++      exercising permissions granted by this License.
++
++      "Source" form shall mean the preferred form for making modifications,
++      including but not limited to software source code, documentation
++      source, and configuration files.
++
++      "Object" form shall mean any form resulting from mechanical
++      transformation or translation of a Source form, including but
++      not limited to compiled object code, generated documentation,
++      and conversions to other media types.
++
++      "Work" shall mean the work of authorship, whether in Source or
++      Object form, made available under the License, as indicated by a
++      copyright notice that is included in or attached to the work
++      (an example is provided in the Appendix below).
++
++      "Derivative Works" shall mean any work, whether in Source or Object
++      form, that is based on (or derived from) the Work and for which the
++      editorial revisions, annotations, elaborations, or other modifications
++      represent, as a whole, an original work of authorship. For the purposes
++      of this License, Derivative Works shall not include works that remain
++      separable from, or merely link (or bind by name) to the interfaces of,
++      the Work and Derivative Works thereof.
++
++      "Contribution" shall mean any work of authorship, including
++      the original version of the Work and any modifications or additions
++      to that Work or Derivative Works thereof, that is intentionally
++      submitted to Licensor for inclusion in the Work by the copyright owner
++      or by an individual or Legal Entity authorized to submit on behalf of
++      the copyright owner. For the purposes of this definition, "submitted"
++      means any form of electronic, verbal, or written communication sent
++      to the Licensor or its representatives, including but not limited to
++      communication on electronic mailing lists, source code control systems,
++      and issue tracking systems that are managed by, or on behalf of, the
++      Licensor for the purpose of discussing and improving the Work, but
++      excluding communication that is conspicuously marked or otherwise
++      designated in writing by the copyright owner as "Not a Contribution."
++
++      "Contributor" shall mean Licensor and any individual or Legal Entity
++      on behalf of whom a Contribution has been received by Licensor and
++      subsequently incorporated within the Work.
++
++   2. Grant of Copyright License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      copyright license to reproduce, prepare Derivative Works of,
++      publicly display, publicly perform, sublicense, and distribute the
++      Work and such Derivative Works in Source or Object form.
++
++   3. Grant of Patent License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      (except as stated in this section) patent license to make, have made,
++      use, offer to sell, sell, import, and otherwise transfer the Work,
++      where such license applies only to those patent claims licensable
++      by such Contributor that are necessarily infringed by their
++      Contribution(s) alone or by combination of their Contribution(s)
++      with the Work to which such Contribution(s) was submitted. If You
++      institute patent litigation against any entity (including a
++      cross-claim or counterclaim in a lawsuit) alleging that the Work
++      or a Contribution incorporated within the Work constitutes direct
++      or contributory patent infringement, then any patent licenses
++      granted to You under this License for that Work shall terminate
++      as of the date such litigation is filed.
++
++   4. Redistribution. You may reproduce and distribute copies of the
++      Work or Derivative Works thereof in any medium, with or without
++      modifications, and in Source or Object form, provided that You
++      meet the following conditions:
++
++      (a) You must give any other recipients of the Work or
++          Derivative Works a copy of this License; and
++
++      (b) You must cause any modified files to carry prominent notices
++          stating that You changed the files; and
++
++      (c) You must retain, in the Source form of any Derivative Works
++          that You distribute, all copyright, patent, trademark, and
++          attribution notices from the Source form of the Work,
++          excluding those notices that do not pertain to any part of
++          the Derivative Works; and
++
++      (d) If the Work includes a "NOTICE" text file as part of its
++          distribution, then any Derivative Works that You distribute must
++          include a readable copy of the attribution notices contained
++          within such NOTICE file, excluding those notices that do not
++          pertain to any part of the Derivative Works, in at least one
++          of the following places: within a NOTICE text file distributed
++          as part of the Derivative Works; within the Source form or
++          documentation, if provided along with the Derivative Works; or,
++          within a display generated by the Derivative Works, if and
++          wherever such third-party notices normally appear. The contents
++          of the NOTICE file are for informational purposes only and
++          do not modify the License. You may add Your own attribution
++          notices within Derivative Works that You distribute, alongside
++          or as an addendum to the NOTICE text from the Work, provided
++          that such additional attribution notices cannot be construed
++          as modifying the License.
++
++      You may add Your own copyright statement to Your modifications and
++      may provide additional or different license terms and conditions
++      for use, reproduction, or distribution of Your modifications, or
++      for any such Derivative Works as a whole, provided Your use,
++      reproduction, and distribution of the Work otherwise complies with
++      the conditions stated in this License.
++
++   5. Submission of Contributions. Unless You explicitly state otherwise,
++      any Contribution intentionally submitted for inclusion in the Work
++      by You to the Licensor shall be under the terms and conditions of
++      this License, without any additional terms or conditions.
++      Notwithstanding the above, nothing herein shall supersede or modify
++      the terms of any separate license agreement you may have executed
++      with Licensor regarding such Contributions.
++
++   6. Trademarks. This License does not grant permission to use the trade
++      names, trademarks, service marks, or product names of the Licensor,
++      except as required for reasonable and customary use in describing the
++      origin of the Work and reproducing the content of the NOTICE file.
++
++   7. Disclaimer of Warranty. Unless required by applicable law or
++      agreed to in writing, Licensor provides the Work (and each
++      Contributor provides its Contributions) on an "AS IS" BASIS,
++      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++      implied, including, without limitation, any warranties or conditions
++      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++      PARTICULAR PURPOSE. You are solely responsible for determining the
++      appropriateness of using or redistributing the Work and assume any
++      risks associated with Your exercise of permissions under this License.
++
++   8. Limitation of Liability. In no event and under no legal theory,
++      whether in tort (including negligence), contract, or otherwise,
++      unless required by applicable law (such as deliberate and grossly
++      negligent acts) or agreed to in writing, shall any Contributor be
++      liable to You for damages, including any direct, indirect, special,
++      incidental, or consequential damages of any character arising as a
++      result of this License or out of the use or inability to use the
++      Work (including but not limited to damages for loss of goodwill,
++      work stoppage, computer failure or malfunction, or any and all
++      other commercial damages or losses), even if such Contributor
++      has been advised of the possibility of such damages.
++
++   9. Accepting Warranty or Additional Liability. While redistributing
++      the Work or Derivative Works thereof, You may choose to offer,
++      and charge a fee for, acceptance of support, warranty, indemnity,
++      or other liability obligations and/or rights consistent with this
++      License. However, in accepting such obligations, You may act only
++      on Your own behalf and on Your sole responsibility, not on behalf
++      of any other Contributor, and only if You agree to indemnify,
++      defend, and hold each Contributor harmless for any liability
++      incurred by, or claims asserted against, such Contributor by reason
++      of your accepting any such warranty or additional liability.
++
++   END OF TERMS AND CONDITIONS
++
++   APPENDIX: How to apply the Apache License to your work.
++
++      To apply the Apache License to your work, attach the following
++      boilerplate notice, with the fields enclosed by brackets "{}"
++      replaced with your own identifying information. (Don't include
++      the brackets!)  The text should be enclosed in the appropriate
++      comment syntax for the file format. We also recommend that a
++      file or class name and description of purpose be included on the
++      same "printed page" as the copyright notice for easier
++      identification within third-party archives.
++
++   Copyright {yyyy} {name of copyright owner}
++
++   Licensed under the Apache License, Version 2.0 (the "License");
++   you may not use this file except in compliance with the License.
++   You may obtain a copy of the License at
++
++       http://www.apache.org/licenses/LICENSE-2.0
++
++   Unless required by applicable law or agreed to in writing, software
++   distributed under the License is distributed on an "AS IS" BASIS,
++   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++   See the License for the specific language governing permissions and
++   limitations under the License.
+diff --git a/src/ledger/vendor/azad-local.mjs b/src/ledger/vendor/azad-local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..dae076dc56429a5f40e35a1017e1942535274dab
+--- /dev/null
++++ b/src/ledger/vendor/azad-local.mjs
+@@ -0,0 +1,32 @@
++/* Portions Copyright(c) 2016-2021, 2017-2020, 2019 Philip Mulcahy.
++ * Adapted from Azad / Amazon Order History Reporter, Apache License 2.0:
++ * src/js/csv.ts (cell quoting), src/js/save_file.ts (local Blob downloads),
++ * src/js/util.ts (order identifier regex).
++ * Modified for Purchase Ledger: independent CSV rows, injection protection,
++ * URL revocation, and local-file-only workflow. See LICENSE-AZAD.txt.
++ */
++export function quoteCell(cell, text = true) {
++  if (cell === null || cell === undefined || cell === '') return '';
++  let raw = String(cell);
++  // Prevent spreadsheet formula interpretation of untrusted text, including leading whitespace.
++  if (text && /^[\s\uFEFF]*[=+\-@\t\r\n]/.test(raw)) raw = "'" + raw;
++  let processed = raw.replace(/"/g, '""');
++  if (/[",\r\n]/.test(processed)) processed = '"' + processed + '"';
++  return processed;
++}
++export async function saveCsv(fileContent, filename) {
++  const blob = new Blob([fileContent], { type: 'text/csv;charset=utf-8;' });
++  const link = document.createElement('a');
++  const url = URL.createObjectURL(blob);
++  link.setAttribute('href', url);
++  link.setAttribute('download', filename);
++  link.style.visibility = 'hidden';
++  document.body.appendChild(link);
++  link.click();
++  document.body.removeChild(link);
++  setTimeout(() => URL.revokeObjectURL(url), 1000);
++}
++export function amazonOrderId(value) {
++  const regex = /(?:[A-Z0-9]\d\d-\d{7}-\d{7}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})/i;
++  return String(value ?? '').match(regex)?.[0] ?? '';
++}
+diff --git a/src/manifest.json b/src/manifest.json
+index b7cab4077c246dac811d83b211062a4651031081..961b5499afac84584c0f66674843d0af16c965d0 100644
+--- a/src/manifest.json
++++ b/src/manifest.json
+@@ -1,56 +1,22 @@
+ {
+   "manifest_version": 3,
+-  "name": "Amazon Order History Reporter",
++  "name": "Purchase Ledger by US Tax Guide",
+   "content_security_policy": {
+-    "extension_pages":
+-      "script-src 'self'; object-src 'self'; connect-src https://extensionpay.com https://azad-extension.co.uk"
++    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://www.amazon.com"
+   },
+   "permissions": [
+-    "contextMenus",
+-    "cookies",
+     "storage"
+   ],
+   "background": {
+     "service_worker": "background.bundle.js"
+   },
+   "host_permissions": [
+-    "https://www.amazon.ae/",
+-    "https://www.amazon.ca/",
+-    "https://www.amazon.co.jp/",
+-    "https://www.amazon.co.uk/",
+-    "https://www.amazon.com.au/",
+-    "https://www.amazon.com.be/",
+-    "https://www.amazon.com.mx/",
+-    "https://www.amazon.com/",
+-    "https://www.amazon.de/",
+-    "https://www.amazon.es/",
+-    "https://www.amazon.fr/",
+-    "https://www.amazon.in/",
+-    "https://www.amazon.ie/",
+-    "https://www.amazon.it/",
+-    "https://www.amazon.nl/",
+-    "https://www.amazon.sa/",
+-    "https://azad-extension.co.uk/"
++    "https://www.amazon.com/"
+   ],
+   "content_scripts": [
+     {
+       "matches": [
+-        "https://www.amazon.ae/*",
+-        "https://www.amazon.ca/*",
+-        "https://www.amazon.co.jp/*",
+-        "https://www.amazon.co.uk/*",
+-        "https://www.amazon.com.au/*",
+-        "https://www.amazon.com.be/*",
+-        "https://www.amazon.com.mx/*",
+-        "https://www.amazon.com/*",
+-        "https://www.amazon.de/*",
+-        "https://www.amazon.es/*",
+-        "https://www.amazon.fr/*",
+-        "https://www.amazon.ie/*",
+-        "https://www.amazon.in/*",
+-        "https://www.amazon.it/*",
+-        "https://www.amazon.nl/*",
+-        "https://www.amazon.sa/*"
++        "https://www.amazon.com/*"
+       ],
+       "css": [
+         "dataTables.dataTables.min.css",
+@@ -64,11 +30,22 @@
+     }
+   ],
+   "action": {
+-    "default_title": "Amazon Order History Reporter",
+-    "default_popup": "popup.html"
++    "default_title": "Purchase Ledger",
++    "default_popup": "popup.html",
++    "default_icon": {
++      "16": "ledger/icons/16.png",
++      "32": "ledger/icons/32.png",
++      "48": "ledger/icons/48.png",
++      "128": "ledger/icons/128.png"
++    }
+   },
+   "icons": {
+-    "48": "icon48.png",
+-    "128": "icon128.png"
+-  }
++    "16": "ledger/icons/16.png",
++    "32": "ledger/icons/32.png",
++    "48": "ledger/icons/48.png",
++    "128": "ledger/icons/128.png"
++  },
++  "short_name": "Purchase Ledger",
++  "version": "0.2.5",
++  "description": "Collect US Amazon purchase records and organize them locally for bookkeeping review."
+ }
+diff --git a/src/styles/inject.css b/src/styles/inject.css
+index cb0714c992fc9e9ee27e5c22b6ba38086fb07069..6199242d3c8147ab64e3e613e75c99e8f6b27d4d 100644
+--- a/src/styles/inject.css
++++ b/src/styles/inject.css
+@@ -105,3 +105,11 @@
+ .azad-iframe-worker-guid {
+   color: silver;
+ }
++
++/* Purchase Ledger collection completion controls. */
++.azad_banner .pl-banner-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
++.azad_banner .pl-banner-actions[hidden],.azad_banner .pl-banner-actions [hidden]{display:none!important}
++.azad_banner .pl-banner-actions button{padding:10px 16px;border:1px solid #17635a;border-radius:7px;font:600 14px system-ui,sans-serif;cursor:pointer}
++.azad_banner .pl-banner-review{background:#17635a;color:#fff}
++.azad_banner .pl-banner-return{background:#fff;color:#17635a}
++.azad_banner .pl-banner-actions button:focus-visible{outline:2px solid #17635a;outline-offset:3px}
+diff --git a/src/styles/popup.css b/src/styles/popup.css
+index 15c61534d6c8d6aa35e8e63dd5e7705b0d7253a0..d27d35ca92fa1bb32273ae0b7f8f977721e412b6 100644
+--- a/src/styles/popup.css
++++ b/src/styles/popup.css
+@@ -1,162 +1 @@
+-html {
+-  font-family: arial,sans-serif;
+-}
+-
+-input.azad_action {
+-  color: white;
+-  background-color: royalblue;
+-  font-size: 120%;
+-  margin: 0px;
+-  border: 0px;
+-  padding: 5px;
+-  padding-top: 5px;
+-  padding-bottom: 5px;
+-  padding-left: 5px;
+-  padding-right: 5px;
+-  text-align: center;
+-}
+-
+-a#azad_help {
+-  color: white;
+-  background-color: orange;
+-  border-color: orange;
+-  border: 5px;
+-  border-radius: 10px;
+-  padding: 5px;
+-  text-align: center;
+-}
+-
+-div#azad_actions, div#azad_year_list, div#azad_info, div.azad_separator {
+-  width: 300px;
+-  margin: 0px;
+-}
+-
+-#azad_year_list {
+-  margin: 0px;
+-  border: 0px;
+-  padding: 0px;
+-}
+-
+-div#azad_statistics {
+-  font-size: 80%;
+-}
+-
+-button.azad_year_button {
+-  background-color: orange;
+-  color: white;
+-  width: 35px;
+-  text-align: center;
+-  margin: 1px;
+-  border: 0px;
+-  padding: 2px;
+-}
+-
+-button.azad_months_button {
+-  background-color: orange;
+-  color: white;
+-  width: 35px;
+-  text-align: center;
+-  margin: 1px;
+-  border: 0px;
+-  padding: 2px;
+-}
+-
+-button.azad_disabled {
+-  background-color: #FFDD99
+-}
+-
+-td.azad_disabled {
+-  color: lightgray;
+-}
+-
+-td.azad_disabled input {
+-  color: lightgray;
+-}
+-
+-div.azad_separator {
+-  height: 10px;
+-  background-color: white;
+-  margin: 0px;
+-  border: 0px;
+-  padding: 0px;
+-}
+-
+-div#azad_info {
+-  margin: 0px;
+-  border: 0px;
+-  padding: 0px;
+-}
+-
+-div#azad_state {
+-  font-weight: bold;
+-  font-size: 120%;
+-  color: orange;
+-  width: 110px;
+-  margin: 0px;
+-  border: 5px;
+-  border-style: solid;
+-  border-color: orange;
+-  padding: 4px;
+-  text-align: center;
+-}
+-
+-div#azad_statistics {
+-  color: orange;
+-  width: 180px;
+-  margin: 0px;
+-  border: 0px;
+-  padding: 5px;
+-}
+-
+-div#azad_settings input {
+-  margin: 5px;
+-}
+-
+-.hidden {
+-  display: none;
+-}
+-
+-div#footer {
+-  text-align: left;
+-  font-size: 112%;
+-}
+-
+-div.azad_footer_link {
+-  margin: 4px 0px;
+-  white-space: nowrap;
+-}
+-
+-div.azad_footer_link + div.azad_footer_link {
+-  margin-top: 1em;
+-}
+-
+-.azad_thanks {
+-  font-weight: bold;
+-  color: orange;
+-}
+-
+-a {
+-  color: royalblue;
+-  font-weight: bold;
+-  text-decoration: underline dotted;
+-}
+-
+-a:link {
+-  text-decoration: none;
+-}
+-
+-a:hover {
+-  text-decoration: underline;
+-}
+-
+-a:active {
+-  text-decoration: underline;
+-}
+-
+-#azad_table_type_setting {
+-  border: 1px solid orange;
+-}
+-
+-#azad_version {
+-  color: silver
+-}
++*{box-sizing:border-box}body{width:344px;margin:0;color:#183731;background:#f5f8f5;font:14px/1.5 system-ui,sans-serif}header{display:flex;align-items:center;gap:10px;padding:15px 17px;background:#fff;border-bottom:1px solid #deE4df}header img{width:36px;height:36px}h1{font-size:18px;line-height:1.2;margin:0}p{margin:0}header p,footer{font-size:11px;color:#64756d}main{padding:16px;display:grid;gap:12px}label{font-weight:600;margin-bottom:-7px}button,select{font:inherit;border:1px solid #cfd9d2;border-radius:7px;padding:9px;color:inherit;background:white;width:100%}button{background:#156859;color:white;border-color:#156859;font-weight:600;cursor:pointer}button.secondary{background:white;color:#183731;border-color:#cfd9d2}button:disabled{opacity:.48;cursor:default}.actions{display:flex;gap:7px}.actions #stop{width:auto}#status{padding:10px;border-radius:7px;background:#e7f1ec;font-size:12px;overflow-wrap:anywhere}.review{border-top:1px solid #dce4de;padding-top:10px;display:grid;gap:8px}.review p{font-size:12px}footer{padding:0 16px 14px}
+diff --git a/tests/purchase-ledger/app-smoke.test.mjs b/tests/purchase-ledger/app-smoke.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..ad2a52cf0faf8ed43b01dd73068417c03d16a5a4
+--- /dev/null
++++ b/tests/purchase-ledger/app-smoke.test.mjs
+@@ -0,0 +1,81 @@
++// Minimal DOM harness to test application event logic without a real Chrome binary.
++// It deliberately does not test visual layout or actual extension installation.
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++class Element {
++  constructor(tag='div'){this.tagName=tag;this.children=[];this.listeners={};this.hidden=false;this.disabled=false;this.textContent='';this.value='';this.checked=false;this.attrs={};this.style={};}
++  append(...e){this.children.push(...e);}
++  appendChild(e){this.append(e);return e;}
++  removeChild(e){this.children=this.children.filter(x=>x!==e);}
++  replaceChildren(...e){this.children=e;}
++  setAttribute(k,v){this.attrs[k]=v;}
++  addEventListener(k,fn){(this.listeners[k]??=[]).push(fn);}
++  async fire(k){for(const fn of this.listeners[k]||[])await fn({target:this});}
++  click(){this.fire('click');}
++  scrollIntoView(){}
++}
++test('application import, business classification, export, clear, and collected-order review (DOM harness)',async()=>{
++ const map=new Map();
++ const flatten=e=>[e,...e.children.flatMap(flatten)];
++ const html=fs.readFileSync(new URL('../../src/ledger/index.html',import.meta.url),'utf8');
++ for(const match of html.matchAll(/<([\w-]+)[^>]*\bid="([^"]+)"[^>]*>/g))map.set(match[2],new Element(match[1]));
++ const body=new Element('body');
++ globalThis.document={body,createElement:tag=>new Element(tag),getElementById:id=>map.get(id)||flatten(map.get('mapping')).find(e=>e.id===id)};
++ globalThis.confirm=()=>true;
++ const staged=new Map();let onStorageChange;globalThis.chrome={
++  storage:{local:{get:async key=>({[key]:staged.get(key)}),remove:async key=>{staged.delete(key);}},onChanged:{addListener:fn=>{onStorageChange=fn;}}},
++  tabs:{create:async()=>{}}
++ };
++ const cache=new Map();globalThis.localStorage={getItem:k=>cache.get(k)||null,setItem:(k,v)=>cache.set(k,v),removeItem:k=>cache.delete(k)};
++ const originalCreate=URL.createObjectURL,originalRevoke=URL.revokeObjectURL;
++ let exported=null;URL.createObjectURL=blob=>{exported=blob;return 'blob:mock';};URL.revokeObjectURL=()=>{};
++ map.get('year').value='all';map.get('purpose-filter').value='all';
++ try{
++ await import('../../src/ledger/app.mjs');
++ assert.equal(map.get('total').textContent,'$0.00');
++ await map.get('demo').fire('click');assert.equal(map.get('import-panel').hidden,false);
++ await map.get('confirm-import').fire('click');assert.equal(map.get('total').textContent,'$361.83');assert.equal(map.get('rows').children.length,8);
++ const getLabel=label=>flatten(map.get('rows')).find(e=>e.attrs['aria-label']===label);
++ let p=getLabel('Purpose for row 2');p.value='Business';await p.fire('change');
++ let c=getLabel('Category for row 2');c.value='Office expenses';await c.fire('change');
++ assert.equal(map.get('business').textContent,'$48.99');
++ map.get('year').value='2026';await map.get('year').fire('change');assert.equal(map.get('total').textContent,'$306.83');
++ await map.get('export-business').fire('click');const csv=await exported.text();assert.match(csv,/Printer ink and paper,48.99,0.00,48.99,Business,Office expenses/);
++ assert.ok(cache.size);
++ await map.get('clear-data').fire('click');assert.equal(map.get('total').textContent,'$0.00');assert.equal(cache.size,0);
++ staged.set('purchase-ledger-collected-v2',{schema:1,collectedAt:'2026-12-30T01:00:00Z',requested:'2026',found:3,count:1,cancelled:1,cancelledDetails:[{orderId:'111-1234567-1234570',date:'2026-03-06',items:'Cancelled travel mug'}],skipped:1,skippedDetails:[{orderId:'111-1234567-1234568',date:'2026-03-05',reasons:['Item description unavailable'],items:'Unconfirmed purchase'}],sourceWarnings:['Test source page was not confirmed.'],csv:'Order ID,Order Date,Items,Order Total,Refund,Currency,Merchant\n111-1234567-1234567,2026-03-04,Lamp,56.00,10.00,USD,Amazon'});
++ onStorageChange({'purchase-ledger-collected-v2':{}},'local');
++ await new Promise(resolve=>setImmediate(resolve));
++ assert.equal(map.get('collection-skipped-details').hidden,false);
++ assert.equal(map.get('collection-cancelled-details').hidden,false);
++ assert.match(map.get('collection-status').textContent,/3 order\(s\) found · 1 ready · 1 cancelled \(not charged\) · 1 need review/);
++ assert.match(map.get('collection-cancelled-list').children[0].children[0].textContent,/Cancelled — not charged/);
++ assert.equal(map.get('collection-cancelled-list').children[0].children[1].textContent,'Cancelled travel mug');
++ assert.match(map.get('collection-skipped-list').children[0].textContent,/111-1234567-1234568.*Item description unavailable/);
++ await map.get('import-collected').fire('click');
++ assert.equal(map.get('import-panel').hidden,false);
++ assert.equal(map.get('subtract-refund').checked,false);
++ await map.get('confirm-import').fire('click');
++ await new Promise(resolve=>setImmediate(resolve));
++ assert.equal(map.get('total').textContent,'$56.00');
++ assert.equal(map.get('business').textContent,'$0.00');
++ assert.equal(staged.size,0);
++ assert.equal(map.get('imported-audit-panel').hidden,false);
++ assert.equal(map.get('imported-cancelled-list').children[0].children[1].textContent,'Cancelled travel mug');
++ assert.ok(!map.get('issues-list').children.some(x=>x.textContent.includes('Cancelled travel mug')));
++ assert.match(map.get('preview').children[0].textContent,/first 1 of 1/);
++ assert.equal(map.get('issues-panel').hidden,false);
++ assert.ok(map.get('issues-list').children.some(x=>x.textContent.includes('Test source page was not confirmed')));
++ assert.ok(map.get('issues-list').children.some(x=>x.textContent.includes('Item description unavailable')));
++ assert.match(map.get('source-label').textContent,/COLLECTION WARNINGS/);
++ staged.set('purchase-ledger-collected-v2',{schema:1,found:1,count:0,skipped:0,cancelled:1,cancelledDetails:[{orderId:'111-1234567-1234571',date:'2026-04-01',items:'Another cancelled item'}],requested:'2026',csv:'Order ID,Order Date,Items,Order Total,Refund,Currency,Merchant'});
++ onStorageChange({'purchase-ledger-collected-v2':{}},'local');
++ await new Promise(resolve=>setImmediate(resolve));
++ assert.equal(map.get('collection-cancelled-details').hidden,false);
++ assert.equal(map.get('collection-skipped-details').hidden,true);
++ assert.equal(map.get('import-collected').disabled,true);
++ assert.equal(map.get('discard-collected').disabled,false);
++
++ }finally{URL.createObjectURL=originalCreate;URL.revokeObjectURL=originalRevoke;}
++});
+diff --git a/tests/purchase-ledger/banner.test.mjs b/tests/purchase-ledger/banner.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..bbbc28f357a59b6314c7976e5af5ae2bbd32e1b8
+--- /dev/null
++++ b/tests/purchase-ledger/banner.test.mjs
+@@ -0,0 +1,38 @@
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import {mkdtemp,copyFile,rm} from 'node:fs/promises';
++import {tmpdir} from 'node:os';
++import {join} from 'node:path';
++import {pathToFileURL} from 'node:url';
++const dir=await mkdtemp(join(tmpdir(),'purchase-ledger-banner-'));
++const path=join(dir,'banner.mts');
++await copyFile(new URL('../../src/js/banner.ts',import.meta.url),path);
++const {returnToAmazonOrders,setBannerState}=await import(pathToFileURL(path));
++test('return to existing order-history page reloads the same tab',()=>{
++ for(const pathname of ['/gp/css/order-history','/your-orders/orders','/gp/your-account/order-history','/gp/legacy/order-history']){
++  let reloaded=0;
++  returnToAmazonOrders({pathname,reload:()=>reloaded++,assign:()=>assert.fail('unexpected navigation')});
++  assert.equal(reloaded,1);
++ }
++});
++test('return from another page navigates to order history in the same tab',()=>{
++ let address='';
++ returnToAmazonOrders({pathname:'/other',reload:()=>assert.fail('unexpected reload'),assign:url=>{address=url;}});
++ assert.equal(address,'https://www.amazon.com/gp/css/order-history');
++});
++test('terminal controls show review and return on success; only return on failure or cancellation',()=>{
++ const nodes=Object.fromEntries(['title','instruction','actions','review'].map(s=>['.pl-banner-'+s,{hidden:true,textContent:''}]));
++ globalThis.document={querySelector:key=>nodes[key]};
++ try{
++  setBannerState('complete');
++  assert.match(nodes['.pl-banner-title'].textContent,/collection complete/);
++  assert.equal(nodes['.pl-banner-actions'].hidden,false);
++  assert.equal(nodes['.pl-banner-review'].hidden,false);
++  for(const state of ['cancelled','failed']){
++   setBannerState(state);
++   assert.equal(nodes['.pl-banner-actions'].hidden,false);
++   assert.equal(nodes['.pl-banner-review'].hidden,true);
++  }
++ }finally{delete globalThis.document;}
++});
++test.after(async()=>{await rm(dir,{recursive:true,force:true});});
+diff --git a/tests/purchase-ledger/bridge.test.mjs b/tests/purchase-ledger/bridge.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..da73d1865478413c1d9e8259ce8a20257399711e
+--- /dev/null
++++ b/tests/purchase-ledger/bridge.test.mjs
+@@ -0,0 +1,72 @@
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import {mkdtemp,copyFile,rm} from 'node:fs/promises';
++import {tmpdir} from 'node:os';
++import {join} from 'node:path';
++import {pathToFileURL} from 'node:url';
++import {parseCSV,suggestMapping,normalizeRows,totals} from '../../src/ledger/core.mjs';
++
++const dir=await mkdtemp(join(tmpdir(),'purchase-ledger-test-'));
++const path=join(dir,'bridge.mts');
++await copyFile(new URL('../../src/js/ledger_bridge.ts',import.meta.url),path);
++const {makeCollection}=await import(pathToFileURL(path));
++const order=(id,date,total,refund,items)=>({id:async()=>id,date:async()=>date,total:async()=>total,refund:async()=>refund,item_list:async()=>items.map(description=>({description}))});
++const lamp=order('111-1234567-1234567',new Date('2026-03-04'),'$56.00','$10.00',['Lamp','Cable']);
++const game=order('111-1234567-1234568',new Date('2026-03-05'),'$32.50','',['Board game']);
++test('collection converts one order into one ledger record and rejects incomplete or non-USD orders',async()=>{
++ const records=[lamp,game,order('bad-currency',new Date('2026-03-06'),'€99.00','',['Wrong currency']),order('missing',new Date('2026-03-06'),'$99.00','',[])];
++ const collection=await makeCollection(records,'2026',()=>true);
++ assert.equal(collection.count,2);assert.equal(collection.skipped,2);
++ assert.equal(collection.skippedDetails.length,2);
++ assert.deepEqual(collection.skippedDetails[0],{orderId:'bad-currency',date:'2026-03-06',reasons:['Order total is not a supported USD amount'],items:'Wrong currency'});
++ assert.deepEqual(collection.skippedDetails[1],{orderId:'missing',date:'2026-03-06',reasons:['Item description unavailable']});
++ const parsed=parseCSV(collection.csv), normalized=normalizeRows(parsed,suggestMapping(parsed.headers));
++ assert.equal(normalized.rows.length,2);assert.equal(totals(normalized.rows).total,8850);
++ assert.equal(normalized.rows[0].refund,1000);
++ assert.equal(normalized.rows[0].description,'Lamp; Cable');
++ assert.equal(normalized.rows[1].refund,null);assert.equal(normalized.rows[0].purpose,'Review');
++});
++test('failed detail lookups retain available order ID and date',async()=>{
++ const broken={...game,total:async()=>{throw Error('lookup failed');},item_list:async()=>{throw Error('lookup failed');}};
++ const collection=await makeCollection([lamp,broken],'2026',()=>true);
++ assert.equal(collection.count,1);assert.equal(collection.skipped,1);
++ assert.deepEqual(collection.skippedDetails,[{orderId:'111-1234567-1234568',date:'2026-03-05',reasons:['Order total lookup failed','Item details lookup failed']}]);
++});
++
++test('confirmed uncharged full cancellations are audited, not imported or treated as failures',async()=>{
++ const cancelled={...game,total:async()=>'',refund:async()=>'',ledgerMetadata:()=>({cancelledUncharged:true,listItems:['Board game'],listTotal:''})};
++ const fallback={...order('111-1234567-1234569',new Date('2026-03-06'),'','',[]),ledgerMetadata:()=>({cancelledUncharged:true,listItems:['Travel mug'],listTotal:''})};
++ const collection=await makeCollection([lamp,cancelled,fallback],'2026',()=>true);
++ assert.equal(collection.found,3);assert.equal(collection.count,1);assert.equal(collection.cancelled,2);assert.equal(collection.skipped,0);
++ assert.deepEqual(collection.cancelledDetails,[
++  {orderId:'111-1234567-1234568',date:'2026-03-05',items:'Board game'},
++  {orderId:'111-1234567-1234569',date:'2026-03-06',items:'Travel mug'}
++ ]);
++ assert.equal(normalizeRows(parseCSV(collection.csv),suggestMapping(parseCSV(collection.csv).headers)).rows.length,1);
++});
++test('missing total without explicit confirmation remains unresolved, with product names',async()=>{
++ const unknown={...game,total:async()=>'',ledgerMetadata:()=>({cancelledUncharged:false,listItems:['Board game']})};
++ const collection=await makeCollection([unknown],'2026',()=>true);
++ assert.equal(collection.cancelled,0);assert.equal(collection.skipped,1);
++ assert.equal(collection.skippedDetails[0].items,'Board game');
++});
++test('explicit cancellation with a conflicting nonzero amount remains unresolved',async()=>{
++ const conflict={...game,ledgerMetadata:()=>({cancelledUncharged:true,listItems:['Board game'],listTotal:''})};
++ const collection=await makeCollection([conflict],'2026',()=>true);
++ assert.equal(collection.cancelled,0);assert.equal(collection.skipped,1);assert.equal(collection.count,0);
++ assert.match(collection.skippedDetails[0].reasons[0],/reported amount conflicts/);
++});
++test('all-confirmed cancellations yield an audit with no purchase records',async()=>{
++ const collection=await makeCollection([{...lamp,total:async()=>'',refund:async()=>'',ledgerMetadata:()=>({cancelledUncharged:true,listItems:[]})}],'2026',()=>true);
++ assert.equal(collection.found,1);assert.equal(collection.cancelled,1);assert.equal(collection.count,0);assert.equal(collection.skipped,0);
++});
++
++test('duplicate order IDs excluded by ledger',async()=>{
++ const dup=await makeCollection([lamp,lamp],'2026',()=>true);
++ const parsed=parseCSV(dup.csv);
++ assert.equal(totals(normalizeRows(parsed,suggestMapping(parsed.headers)).rows).count,1);
++});
++test('cancelled collection does not return collected data', async()=>{
++ await assert.rejects(()=>makeCollection([lamp],'2026',()=>false),/cancelled/);
++});
++test.after(async()=>{await rm(dir,{recursive:true,force:true});});
+diff --git a/tests/purchase-ledger/core.test.mjs b/tests/purchase-ledger/core.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..de09b8d0b293bf67f0ca16b30aaa35364c229929
+--- /dev/null
++++ b/tests/purchase-ledger/core.test.mjs
+@@ -0,0 +1,15 @@
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import {parseCSV,suggestMapping,normalizeRows,cents,dateISO,exportCSV,totals} from '../../src/ledger/core.mjs';
++import {quoteCell,amazonOrderId} from '../../src/ledger/vendor/azad-local.mjs';
++const parse=(s,opts={})=>{const p=parseCSV(s);return normalizeRows(p,suggestMapping(p.headers),opts);};
++test('CSV quoted commas, line breaks, escaped quotes and BOM',()=>{const p=parseCSV('\ufeffdate,items,total\r\n2026-01-01,"A, ""B""\nC",1.00\r\n');assert.deepEqual(p.rows,[['2026-01-01','A, "B"\nC','1.00']]);});
++test('CSV rejects incomplete quotes',()=>assert.throws(()=>parseCSV('date,items\n2026,"missing')));
++test('money validates currency and exact cents',()=>{assert.equal(cents('$1,234.56'),123456);assert.equal(cents('(12.10)'),-1210);assert.equal(cents('-$0.09'),-9);assert.equal(cents('N/A'),null);assert.equal(cents('€4.25'),null);assert.equal(cents('1,23'),null);assert.equal(cents('12.345'),null);});
++test('date rejects impossible dates',()=>{assert.equal(dateISO('02/29/2024'),'2024-02-29');assert.equal(dateISO('02/29/2026'),null);assert.equal(dateISO('January 5, 2026'),'2026-01-05');});
++test('refund subtract only when explicitly selected',()=>{const s='date,items,total,refund,currency\n2026-01-01,Ink,12.50,2.25,USD';assert.equal(parse(s).rows[0].net,1250);assert.equal(parse(s,{subtractRefund:true}).rows[0].net,1025);});
++test('unknown refund and duplicate excluded; nonUSD and canceled skipped',()=>{const x=parse('order id,date,items,total,refund,currency,status\n111-1234567-1234567,2026-01-01,Ink,12.50,0,USD,Shipped\n111-1234567-1234567,2026-01-01,Ink,12.50,0,USD,Shipped\n222,2026-01-01,Book,10.00,N/A,USD,Shipped\n333,2026-01-01,Pen,12.50,0,CAD,Shipped\n444,2026-01-01,Book,12.50,0,USD,Canceled',{subtractRefund:true});assert.equal(x.rows.length,3);assert.equal(x.rows[1].excluded,true);assert.equal(x.rows[2].excluded,true);assert.equal(totals(x.rows).total,1250);assert.equal(x.issues.length,4);});
++test('item mode retains distinct items in same order',()=>{const s='order id,date,items,total\n1,2026-01-01,A,12.00\n1,2026-01-01,B,3.00';assert.equal(totals(parse(s,{mode:'item'}).rows).total,1500);assert.equal(totals(parse(s,{mode:'order'}).rows).total,1200);});
++test('independent export escapes formulas and preserves numeric negatives',()=>{let x=parse('date,items,total\n2026-01-01,=SUM(A1),-2.00').rows; x[0].purpose='Business';assert.match(exportCSV(x,{businessOnly:true}),/'=SUM\(A1\)/);assert.match(exportCSV(x),/,-2.00,,-2.00,/);x[0].excluded=true;assert.equal(parseCSV(exportCSV(x)).rows.length,1);assert.equal(exportCSV(x,{businessOnly:true}).split('\r\n').length,2);assert.equal(quoteCell('a,b'),'"a,b"');});
++test('upstream order ID forms recognized',()=>{assert.equal(amazonOrderId('Order 111-1234567-1234567'),'111-1234567-1234567');assert.equal(amazonOrderId('no match'),'');});
++test('required mapping and duplicate assignment guard',()=>{const p=parseCSV('date,items,total\n2026-01-01,A,1');assert.throws(()=>normalizeRows(p,{date:0,description:0,amount:2}));assert.throws(()=>normalizeRows(p,{date:-1,description:1,amount:2}));});
+diff --git a/tests/purchase-ledger/dates.test.mjs b/tests/purchase-ledger/dates.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5fb9625bae42e7339d16300c6f21e6ac71159cfa
+--- /dev/null
++++ b/tests/purchase-ledger/dates.test.mjs
+@@ -0,0 +1,35 @@
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import {mkdtemp,copyFile,rm} from 'node:fs/promises';
++import {tmpdir} from 'node:os';
++import {join} from 'node:path';
++import {pathToFileURL} from 'node:url';
++
++const dir=await mkdtemp(join(tmpdir(),'purchase-ledger-dates-'));
++const file=join(dir,'period.mts');
++await copyFile(new URL('../../src/js/ledger_period.ts',import.meta.url),file);
++const {recentCalendarDays,orderInYear}=await import(pathToFileURL(file));
++test('December local-calendar range includes December 1 and excludes December 31',()=>{
++ process.env.TZ='America/New_York';
++ const range=recentCalendarDays(new Date('2026-12-31T02:00:00Z'),30);
++ assert.equal(range.start,'2026-12-01T00:00:00.000Z');
++ assert.equal(range.end,'2026-12-30T23:59:59.999Z');
++ assert.ok(new Date('2026-12-01')>=new Date(range.start));
++ assert.ok(new Date('2026-12-31')>new Date(range.end));
++});
++test('UTC order date determines year even in a US time zone',()=>{
++ process.env.TZ='America/New_York';
++ assert.equal(orderInYear(new Date('2026-01-01'),2026),true);
++ assert.equal(orderInYear(new Date('2026-01-01'),2025),false);
++ assert.equal(orderInYear(new Date('invalid'),2026),false);
++ assert.equal(orderInYear(null,2026),false);
++});
++test('calendar range crosses year and daylight saving boundaries',()=>{
++ process.env.TZ='America/New_York';
++ const newYear=recentCalendarDays(new Date('2027-01-03T02:00:00Z'),30);
++ assert.equal(newYear.start,'2026-12-04T00:00:00.000Z');
++ assert.equal(newYear.end,'2027-01-02T23:59:59.999Z');
++ const dst=recentCalendarDays(new Date('2026-03-10T12:00:00Z'),30);
++ assert.equal(new Date(dst.end)-new Date(dst.start)+1,30*86400000);
++});
++test.after(async()=>{await rm(dir,{recursive:true,force:true});});
+diff --git a/tests/purchase-ledger/order-status.test.mjs b/tests/purchase-ledger/order-status.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..0524e8511c49545715d3db6edab4a807cc3c2ea8
+--- /dev/null
++++ b/tests/purchase-ledger/order-status.test.mjs
+@@ -0,0 +1,22 @@
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import {mkdtemp,copyFile,rm} from 'node:fs/promises';
++import {tmpdir} from 'node:os';
++import {join} from 'node:path';
++import {pathToFileURL} from 'node:url';
++const dir=await mkdtemp(join(tmpdir(),'purchase-ledger-order-status-'));
++const path=join(dir,'status.mts');
++await copyFile(new URL('../../src/js/ledger_order_status.ts',import.meta.url),path);
++const {isExplicitUnchargedCancellation,readOrderCardMetadata}=await import(pathToFileURL(path));
++test('recognizes explicit full-order cancellation and no-charge language',()=>{
++ assert.equal(isExplicitUnchargedCancellation('CancelledYour order was cancelled. You have not been charged for this order.'),true);
++ assert.equal(isExplicitUnchargedCancellation('Your order was canceled.\n You have not been charged for this order.'),true);
++});
++test('does not infer no-charge cancellation from partial status, missing price, or other cancelled words',()=>{
++ for(const text of ['Cancelled','Your order was cancelled.','This item was cancelled. You have not been charged for this item.','Part of your order was cancelled. You have not been charged for this item.','Part of your order was cancelled. You have not been charged for this order.','Order total unavailable','Delivered'])assert.equal(isExplicitUnchargedCancellation(text),false,text);
++});
++test('reads only order-card product link text, deduplicates, and ignores generic actions',()=>{
++ const card={textContent:'Cancelled Your order was cancelled. You have not been charged for this order.',innerText:'',querySelectorAll:()=>['Travel mug','Travel mug','  Warm   socks ','Buy it again','View product details',''].map(textContent=>({textContent}))};
++ assert.deepEqual(readOrderCardMetadata(card),{cancelledUncharged:true,listItems:['Travel mug','Warm socks']});
++});
++test.after(async()=>{await rm(dir,{recursive:true,force:true});});
+diff --git a/webpack.config.js b/webpack.config.js
+index ed3ffb55ae187701440d218336e3069c05dea5e8..853363ba7bea86c18ed707ff049d7d44927c5e8d 100644
+--- a/webpack.config.js
++++ b/webpack.config.js
+@@ -86,6 +86,7 @@ const chrome_extension_options = {
+                 },
+                 { from: "node_modules/datatables.net-dt/css/dataTables.dataTables.min.css" },
+                 { from: "src/html/popup.html" },
++                { from: "src/ledger", to: "ledger" },
+                 { from: "src/img/icon128.png" },
+                 { from: "src/img/icon48.png" },
+                 { from: "src/img/sort_asc.png" },
